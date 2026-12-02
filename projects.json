@@ -1,0 +1,65 @@
+[
+    {
+      "title": "RAG-Eval-Loop",
+      "stack": "BGE-M3 · BM25 · Qdrant · FastAPI · Docker · DeepSeek",
+      "summary": "Production RAG with an evaluation closed loop.",
+      "details": "Hybrid RAG over 1,423 chunks from FastAPI docs and GitHub Discussions. 0.958 Recall@5 (up from 0.750 dense-only) via BM25 + dense + RRF fusion. Two-tier CI gate blocks merges below Recall@5 0.85 or faithfulness 0.85.",
+      "links": { "github": "https://github.com/janakmallik/RAG-Eval-Loop" }
+    },
+    {
+      "title": "UrbanMind-AI",
+      "stack": "Python · PyTorch · LightGBM · Hugging Face · MLflow",
+      "summary": "Multimodal urban scene intelligence platform.",
+      "details": "7 end-to-end pipelines across tabular, time-series, graph, text, image, video, and audio data. Key results: 0.6984 macro-F1 (BDD100K), 0.7172 mIoU (SegFormer-B0), 73.11% (HMDB-51). Caught a leaked feature-fusion result by verifying encoder provenance.",
+      "links": { "github": "https://github.com/janakmallik/UrbanMind-AI" }
+    },
+    {
+      "title": "UrbanGen-AI",
+      "stack": "Python · PyTorch · ResNet-50 · CycleGAN · cVAE · Stable Diffusion",
+      "summary": "Synthetic data generation & evaluation for urban scenes.",
+      "details": "Diagnostic-first generative AI pipeline using BDD100K. Day-to-night CycleGAN achieved 0.5782 nighttime residential recall with 138 synthetic samples vs 0.3605 real-only baseline (seed 42). Documented daytime trade-offs.",
+      "links": { "github": "https://github.com/janakmallik/UrbanGen-AI" }
+    },
+    {
+      "title": "ai-eval-engine",
+      "stack": "LLMs · Quantization · LLMOps",
+      "summary": "Configurable LLM evaluation engine.",
+      "details": "Deterministic evaluators, model/prompt/dataset version tracking, experiment comparison, and structured JSON reporting for nested calls, retrieval, errors, latency, token usage, and cost.",
+      "links": { "github": "https://github.com/janakmallik/ai-eval-engine" }
+    },
+    {
+      "title": "TICKETZY",
+      "stack": "SQL · Java",
+      "summary": "Movie ticket management system.",
+      "details": "Allocates seats by available dates and screens for multiple movies.",
+      "links": { "github": "https://github.com/janakmallik" }
+    },
+    {
+      "title": "EbookCafe",
+      "stack": "ASP.NET MVC · C#",
+      "summary": "E-books store with reviews and admin controls.",
+      "details": "Built with ASP.NET MVC and C#, includes a review facility and multiple admin roles.",
+      "links": { "github": "https://github.com/janakmallik" }
+    },
+    {
+      "title": "School Management System",
+      "stack": "PL/SQL",
+      "summary": "Distributed school management database.",
+      "details": "Database with a distributed system to manage schools across different branches.",
+      "links": { "github": "https://github.com/janakmallik" }
+    },
+    {
+      "title": "Online Clothing Shop",
+      "stack": "HTML · CSS · Bootstrap 5 · PHP · MySQL",
+      "summary": "Clothing brand website with shopping experience.",
+      "details": "Full shopping experience with admin control for managing products and orders.",
+      "links": { "github": "https://github.com/janakmallik" }
+    },
+    {
+      "title": "Heroes of The Galaxy",
+      "stack": "C++ · I-Graphics",
+      "summary": "Spaceship defense game.",
+      "details": "Defend your planet by shooting down asteroids and enemy spacecraft.",
+      "links": { "github": "https://github.com/janakmallik" }
+    }
+  ]

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Janak Mallik</title>
+  <meta name="description" content="AI/ML engineer building and evaluating RAG, LLM, and multimodal systems.">
+
+  <!-- Bengali font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Theme set BEFORE body renders → no flash -->
+  <script>
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+    })();
+  </script>
+</head>
+<body>
+
+  <button id="theme-toggle" aria-label="Toggle theme">☾</button>
+
+  <main class="container">
+
+    <!-- HERO -->
+    <header class="hero">
+      <img src="assets/photo.png" alt="Janak Mallik" class="avatar"
+           onerror="this.style.display='none'">
+      <div class="hero-text">
+        <h1>Janak Mallik</h1>
+        <p class="bengali" lang="bn">জনক মল্লিক</p>
+        <p class="tagline">AI/ML Engineer · Dhaka, Bangladesh</p>
+        <nav class="links">
+          <a href="https://github.com/janakmallik" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://linkedin.com/in/janakmallik" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://x.com/janakmallik" target="_blank" rel="noopener">X</a>
+          <a href="mailto:janakmallikhq@gmail.com">Email</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <h2>About</h2>
+      <p>
+        I build and evaluate AI/ML systems — from hybrid RAG with closed-loop evaluation
+        to multimodal urban-scene understanding. I work test-first, document everything,
+        and ship reproducible pipelines.
+      </p>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <h2>Projects</h2>
+      <div id="projects-grid" class="grid" data-show-all="false"></div>
+      <div class="more-wrap">
+        <button id="show-more" hidden>Show more</button>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <h2>Education</h2>
+      <p>
+        <strong>BSc in CSE</strong> · Ahsanullah University of Science and Technology<br>
+        <span class="muted">2019–2024 · CGPA 3.506/4</span>
+      </p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <p class="muted">© <span id="year"></span> Janak Mallik</p>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
