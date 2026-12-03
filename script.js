@@ -38,18 +38,16 @@ function render() {
     .map(
       (p) => `
       <article class="card">
-        <h3>${escapeHtml(p.title)}</h3>
+      <h3>
+      <span>${escapeHtml(p.title)}</span>
+      ${p.links && p.links.github ? `<a class="card-github" href="${p.links.github}" target="_blank" rel="noopener">GitHub ↗</a>` : ''}
+    </h3>
         <p class="stack">${escapeHtml(p.stack)}</p>
         <p class="summary">${escapeHtml(p.summary)}</p>
         <button class="expand-btn" aria-expanded="false">Expand ▾</button>
         <div class="card-details" hidden>
-          <p>${escapeHtml(p.details)}</p>
-          ${
-            p.links && p.links.github
-              ? `<a href="${p.links.github}" target="_blank" rel="noopener">GitHub →</a>`
-              : ''
-          }
-        </div>
+        <p>${escapeHtml(p.details)}</p>
+      </div>
       </article>`
     )
     .join('');

@@ -33,7 +33,7 @@ body {
 .container {
   max-width: 900px;
   margin: 0 auto;
-  padding: 2.5rem 1.25rem 3rem;
+  padding: 5rem 1.25rem 3rem;
 }
 
 h1, h2, h3 { line-height: 1.25; margin: 0 0 0.5rem; }
@@ -163,7 +163,7 @@ footer {
 
 /* ---------- RESPONSIVE ---------- */
 @media (max-width: 640px) {
-  .container { padding-top: 2rem; }
+  .container { padding-top: 5rem; }
   .hero { flex-direction: column; text-align: center; }
   .links { justify-content: center; }
   .grid { grid-template-columns: 1fr; }
@@ -213,7 +213,11 @@ details.section > .content {
   border-bottom: 1px solid var(--border);
   font-size: 0.95rem;
 }
-.entry:last-child { border-bottom: none; }
+/* .entry:last-child { border-bottom: none; } */
+/* ---------- RESEARCH: no border on last entry ---------- */
+#research-list > .entry:last-child {
+  border-bottom: none;
+}
 .entry-title { font-weight: 600; }
 .entry-meta {
   color: var(--muted);
@@ -268,3 +272,22 @@ details.section > .content {
   #specializations,
   #short-courses { grid-template-columns: 1fr; }
 }
+
+/* ---------- PROJECT CARD TITLE ROW ---------- */
+.card h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.card h3 > span {
+  flex: 1;
+  min-width: 0;
+}
+.card-github {
+  font-size: 0.8rem;
+  font-weight: 400;
+  white-space: nowrap;
+  color: var(--accent);
+}
+.card-github:hover { text-decoration: underline; }
