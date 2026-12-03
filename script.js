@@ -84,7 +84,7 @@ function render() {
 
       const bullets = JSON.parse(collapsedList.dataset.full || '[]');
       const lineHeight = parseFloat(getComputedStyle(collapsedList).lineHeight) || 22;
-      const maxHeight = lineHeight * 3;
+      const maxHeight = lineHeight * 4;
 
       const measure = document.createElement('ul');
       measure.className = 'card-bullets';
@@ -271,3 +271,47 @@ fetch('uni-projects.json')
       }
     })
     .catch((err) => console.error('Could not load research.json:', err));
+    
+    /* ---------- RESPONSIVE RE-RENDER ---------- */
+    let resizeTimer;
+    
+    function rerenderPreservingExpanded() {
+      const grid = document.getElementById('projects-grid');
+      if (!grid) return;
+    
+      const expandedTitles = new Set();
+      grid.querySelectorAll('.card').forEach((card) => {
+        const collapsed = card.querySelector('.card-collapsed');
+        if (collapsed && collapsed.hidden) {
+          const title = card.querySelector('h3 > span')?.textContent;
+          if (title) expandedTitles.add(title);
+        }
+      });
+    
+      render();
+    
+      if (expandedTitles.size === 0) return;
+    
+      grid.querySelectorAll('.card').forEach((card) => {
+        const title = card.querySelector('h3 > span')?.textContent;
+        if (!title || !expandedTitles.has(title)) return;
+    
+        const collapsed = card.querySelector('.card-collapsed');
+        const expanded = card.querySelector('.card-expanded');
+        const less = card.querySelector('.card-less');
+    
+        if (collapsed) collapsed.hidden = true;
+        if (expanded) expanded.hidden = false;
+        if (less) less.hidden = false;
+      });
+    }
+    
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(rerenderPreservingExpanded, 200);
+    });
+    
+    window.addEventListener('orientationchange', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(rerenderPreservingExpanded, 200);
+    });

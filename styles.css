@@ -290,7 +290,7 @@ details.section > .content {
 .card-github:hover { text-decoration: underline; }
 
 .card .card-body {
-  min-height: calc(3 * 1.6em + 2rem);
+  min-height: calc(4 * 1.6em + 2rem);
 }
 
 .card .card-collapsed,

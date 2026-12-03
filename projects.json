@@ -14,7 +14,7 @@
       "title": "UrbanMind-AI",
       "stack": "Python · PyTorch · LightGBM · Hugging Face · MLflow",
       "details": [
-        "Built a multimodal ML platform with 7 end-to-end pipelines (tabular, time-series, graph, text, image, video, audio), each shipped with MLflow tracking, model/dataset cards, and unit tests (81 tests, CI green); results include 0.6984 macro-F1 (BDD100K scene classification), 0.7172 mIoU (SegFormer-B0 segmentation), and 73.11% accuracy (HMDB-51 action recognition) etc.",
+        "Built a multimodal ML platform with 7 end-to-end pipelines (tabular, time-series, graph, text, image, video, audio), each shipped with MLflow tracking, model or dataset cards, and unit tests (81 tests, CI green); results include 0.6984 macro-F1 (BDD100K scene classification), 0.7172 mIoU (SegFormer-B0 segmentation), and 73.11% accuracy (HMDB-51 action recognition) etc.",
         "Caught a leaked feature-fusion result by verifying encoder provenance (video-only F1 dropped from 0.9065 to 0.3862 after the fix); added per-fold scaling, per-fold temperature scaling, and bootstrap CIs, and showed audio-visual fusion gave only marginal in-domain gains and did not transfer across cities.",
         "Built a policy-constrained LLM reporting pipeline (4-bit Qwen2.5-1.5B) that turns outputs from 7 models into decision-support reports with enforced escalation language, benchmarked against a deterministic baseline."
       ],
@@ -24,7 +24,7 @@
       "title": "UrbanGen-AI",
       "stack": "ResNet-50 · CycleGAN · cVAE · Stable Diffusion",
       "details": [
-        "Designed and evaluated a diagnostic-first generative AI pipeline to investigate whether synthetic urban-scene images improve downstream recognition using BDD100K.",
+        "Designed and evaluated a diagnostic-first generative AI pipeline to investigate whether synthetic urban-scene images improve downstream recognition using BDD100K. Designed and evaluated a diagnostic-first generative AI pipeline to investigate whether synthetic urban-scene images improve downstream recognition using BDD100K.",
         "Implemented and compared three generative approaches: conditional VAE, Stable Diffusion Img2Img, and CycleGAN; diagnosed representation mismatch and structural-preservation failures, and developed a successful day-to-night CycleGAN pipeline. Evaluated synthetic-data augmentation using controlled ResNet-50 experiments, achieving 0.5782 nighttime residential recall with 138 synthetic samples versus 0.3605 for the real-only baseline (seed 42).",
         "Identified the associated daytime performance trade-off, documented evaluation limitations, and built reusable diagnostics for synthetic-data quality, feature similarity, data provenance, and model robustness."
       ],
@@ -34,7 +34,7 @@
       "title": "ai-eval-engine",
       "stack": "LLMs · Quantization · LLMOps",
       "details": [
-        "one good llm project with making it runable in smaller devicess too and the papers project is cancel. now first rag, mcp and agent based project and lastly a final good LLMs project.",
+        "one good llm project with making it runable in smaller devicess too and the papers project is cancel. now first rag, mcp and agent based project and lastly a final good LLMs project. now first rag, mcp and agent based project and lastly a final good LLMs project.",
         "Featured configurable deterministic evaluators, model/prompt/dataset version tracking, experiment comparison, and structured JSON reporting for nested operations, model and tool calls, retrieval, errors, latency, token usage, and cost. RAG evaluation including relevance, faithfulness, and answer similarity, alongside baseline comparisons, regression detection, and configurable quality gates for retrieval and generation quality."
       ],
       "links": { "github": "https://github.com/janakmallik/ai-eval-engine" }
