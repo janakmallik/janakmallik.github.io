@@ -100,6 +100,7 @@ a:hover { text-decoration: underline; }
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
+  align-items: start;
 }
 
 .card {
@@ -117,27 +118,25 @@ a:hover { text-decoration: underline; }
   margin: 0 0 0.6rem;
   letter-spacing: 0.01em;
 }
-.card .summary { font-size: 0.92rem; margin-bottom: 0.8rem; }
 
-.expand-btn {
-  margin-top: auto;
-  align-self: flex-start;
-  background: none;
-  border: none;
-  color: var(--accent);
+.card .card-body { font-size: 0.92rem; }
+.card .show-more-link,
+.card .show-less-link { color: var(--accent); text-decoration: none; }
+.card .show-more-link:hover,
+.card .show-less-link:hover { text-decoration: underline; }
+.card .card-bullets {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.92rem;
+}
+.card .card-bullets li { margin-bottom: 0.5rem; }
+.card .card-less {
+  margin-top: 0.5rem;
+  text-align: right;
   font-size: 0.85rem;
-  padding: 0.25rem 0;
-  cursor: pointer;
 }
-.expand-btn:hover { text-decoration: underline; }
-
-.card-details {
-  font-size: 0.9rem;
-  margin-top: 0.6rem;
-  padding-top: 0.6rem;
-  border-top: 1px solid var(--border);
-}
-.card-details p { margin-bottom: 0.5rem; }
+.card .card-collapsed { margin-bottom: 0; }
+.card .card-collapsed li { margin-bottom: 0; }
 
 /* ---------- SHOW MORE ---------- */
 .more-wrap { text-align: center; margin-top: 1.5rem; }

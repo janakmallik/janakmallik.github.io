@@ -46,24 +46,22 @@ function render() {
     .map((p) => {
       const bullets = Array.isArray(p.details) ? p.details : [];
       const lead = bullets[0] || '';
-      const rest = bullets.slice(1);
       const truncated = truncateAt(lead, TRUNCATE);
-      const hasMore = truncated !== null || rest.length > 0;
+      const hasMore = truncated !== null || bullets.length > 1;
 
-      let leadHtml = '';
-      if (truncated) {
-        leadHtml = `<span class="card-text card-truncated">${escapeHtml(truncated)}… </span>
-                    <span class="card-full" hidden>${escapeHtml(lead)}</span>`;
-      } else {
-        leadHtml = `<span class="card-text">${escapeHtml(lead)}</span>`;
-      }
+      const collapsedLead = truncated ? truncated + '…' : lead;
+      const moreLink = hasMore
+        ? ` <a href="#" class="show-more-link">show more</a>`
+        : '';
       
-      if (hasMore) {
-        leadHtml += ` <span class="card-more"><a href="#" class="show-more-link">show more</a></span>`;
-      }
-
-      const restHtml = rest.length
-        ? `<ul class="card-bullets" hidden>${rest.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>`
+      const collapsedHtml = `<ul class="card-bullets card-collapsed">
+        <li>${escapeHtml(collapsedLead)}${moreLink}</li>
+      </ul>`;
+      
+      const bulletsHtml = bullets.length
+        ? `<ul class="card-bullets card-expanded" hidden>${bullets
+            .map((b) => `<li>${escapeHtml(b)}</li>`)
+            .join('')}</ul>`
         : '';
 
       const lessHtml = hasMore
@@ -78,10 +76,10 @@ function render() {
           </h3>
           <p class="stack">${escapeHtml(p.stack)}</p>
           <div class="card-body">
-            ${leadHtml}
-            ${restHtml}
-            ${lessHtml}
-          </div>
+          ${collapsedHtml}
+          ${bulletsHtml}
+          ${lessHtml}
+        </div>
         </article>`;
     })
     .join('');
@@ -89,29 +87,23 @@ function render() {
   grid.querySelectorAll('.card-body').forEach((body) => {
     const moreLink = body.querySelector('.show-more-link');
     const lessLink = body.querySelector('.show-less-link');
-    const truncatedSpan = body.querySelector('.card-truncated');
-    const fullSpan = body.querySelector('.card-full');
-    const moreSpan = body.querySelector('.card-more');
-    const bullets = body.querySelector('.card-bullets');
+    const collapsed = body.querySelector('.card-collapsed');
+    const expanded = body.querySelector('.card-expanded');
     const lessDiv = body.querySelector('.card-less');
 
     if (moreLink) {
       moreLink.addEventListener('click', (e) => {
         e.preventDefault();
-        if (truncatedSpan) truncatedSpan.hidden = true;
-        if (fullSpan) fullSpan.hidden = false;
-        if (moreSpan) moreSpan.hidden = true;
-        if (bullets) bullets.hidden = false;
+        if (collapsed) collapsed.hidden = true;
+        if (expanded) expanded.hidden = false;
         if (lessDiv) lessDiv.hidden = false;
       });
     }
     if (lessLink) {
       lessLink.addEventListener('click', (e) => {
         e.preventDefault();
-        if (truncatedSpan) truncatedSpan.hidden = false;
-        if (fullSpan) fullSpan.hidden = true;
-        if (moreSpan) moreSpan.hidden = false;
-        if (bullets) bullets.hidden = true;
+        if (collapsed) collapsed.hidden = false;
+        if (expanded) expanded.hidden = true;
         if (lessDiv) lessDiv.hidden = true;
       });
     }
