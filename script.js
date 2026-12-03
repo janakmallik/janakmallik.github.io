@@ -324,3 +324,17 @@ fetch('uni-projects.json')
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(rerenderPreservingExpanded, 200);
     });
+    
+    /* ---------- BACK TO TOP ---------- */
+    const backToTop = document.getElementById('back-to-top');
+    if (backToTop) {
+      const toggleBackToTop = () => {
+        backToTop.hidden = window.scrollY < 400;
+      };
+      window.addEventListener('scroll', toggleBackToTop, { passive: true });
+      toggleBackToTop();
+    
+      backToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
