@@ -31,7 +31,7 @@ body {
 }
 
 .container {
-  max-width: 900px;
+  max-width: 1000px;
   margin: 0 auto;
   padding: 5rem 1.25rem 3rem;
 }
@@ -135,8 +135,6 @@ a:hover { text-decoration: underline; }
   text-align: right;
   font-size: 0.85rem;
 }
-.card .card-collapsed { margin-bottom: 0; }
-.card .card-collapsed li { margin-bottom: 0; }
 
 /* ---------- SHOW MORE ---------- */
 .more-wrap { text-align: center; margin-top: 1.5rem; }
@@ -290,3 +288,24 @@ details.section > .content {
   color: var(--accent);
 }
 .card-github:hover { text-decoration: underline; }
+
+.card .card-body {
+  min-height: calc(3 * 1.6em + 2rem);
+}
+
+.card .card-collapsed,
+.card .card-expanded {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.92rem;
+}
+.card .card-collapsed li,
+.card .card-expanded li {
+  margin-bottom: 0.5rem;
+}
+
+.card .card-less {
+  margin-top: 0.5rem;
+  text-align: right;
+  font-size: 0.85rem;
+}

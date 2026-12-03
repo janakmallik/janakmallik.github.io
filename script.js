@@ -15,7 +15,7 @@ themeBtn.addEventListener('click', () => {
 
 /* ---------- PROJECTS ---------- */
 const VISIBLE = 6;
-const TRUNCATE = 200;
+const TRUNCATE = 179;
 let projects = [];
 
 fetch('projects.json')
@@ -45,29 +45,17 @@ function render() {
   grid.innerHTML = list
     .map((p) => {
       const bullets = Array.isArray(p.details) ? p.details : [];
-      const lead = bullets[0] || '';
-      const truncated = truncateAt(lead, TRUNCATE);
-      const hasMore = truncated !== null || bullets.length > 1;
 
-      const collapsedLead = truncated ? truncated + '…' : lead;
-      const moreLink = hasMore
-        ? ` <a href="#" class="show-more-link">show more</a>`
-        : '';
-      
-      const collapsedHtml = `<ul class="card-bullets card-collapsed">
-        <li>${escapeHtml(collapsedLead)}${moreLink}</li>
-      </ul>`;
-      
-      const bulletsHtml = bullets.length
+      const expandedHtml = bullets.length
         ? `<ul class="card-bullets card-expanded" hidden>${bullets
             .map((b) => `<li>${escapeHtml(b)}</li>`)
             .join('')}</ul>`
         : '';
 
-      const lessHtml = hasMore
-        ? `<div class="card-less" hidden><a href="#" class="show-less-link">show less</a></div>`
-        : '';
+      const collapsedHtml = `<ul class="card-bullets card-collapsed" data-full="${escapeHtml(JSON.stringify(bullets))}"></ul>`;
 
+      const lessHtml = `<div class="card-less" hidden><a href="#" class="show-less-link">show less</a></div>`;
+      
       return `
         <article class="card">
           <h3>
@@ -76,38 +64,100 @@ function render() {
           </h3>
           <p class="stack">${escapeHtml(p.stack)}</p>
           <div class="card-body">
-          ${collapsedHtml}
-          ${bulletsHtml}
-          ${lessHtml}
-        </div>
+            ${collapsedHtml}
+            ${expandedHtml}
+            ${lessHtml}
+          </div>
         </article>`;
     })
     .join('');
 
-  grid.querySelectorAll('.card-body').forEach((body) => {
-    const moreLink = body.querySelector('.show-more-link');
-    const lessLink = body.querySelector('.show-less-link');
-    const collapsed = body.querySelector('.card-collapsed');
-    const expanded = body.querySelector('.card-expanded');
-    const lessDiv = body.querySelector('.card-less');
+    void grid.offsetHeight;
 
-    if (moreLink) {
-      moreLink.addEventListener('click', (e) => {
-        e.preventDefault();
-        if (collapsed) collapsed.hidden = true;
-        if (expanded) expanded.hidden = false;
-        if (lessDiv) lessDiv.hidden = false;
-      });
-    }
-    if (lessLink) {
-      lessLink.addEventListener('click', (e) => {
-        e.preventDefault();
-        if (collapsed) collapsed.hidden = false;
-        if (expanded) expanded.hidden = true;
+    grid.querySelectorAll('.card-body').forEach((body) => {
+      const collapsedList = body.querySelector('.card-collapsed');
+      const expandedList = body.querySelector('.card-expanded');
+      const lessLink = body.querySelector('.show-less-link');
+      const lessDiv = body.querySelector('.card-less');
+
+      if (!collapsedList) return;
+
+      const bullets = JSON.parse(collapsedList.dataset.full || '[]');
+      const lineHeight = parseFloat(getComputedStyle(collapsedList).lineHeight) || 22;
+      const maxHeight = lineHeight * 3;
+
+      const measure = document.createElement('ul');
+      measure.className = 'card-bullets';
+      measure.style.cssText = `position:absolute;visibility:hidden;width:${collapsedList.offsetWidth}px;font-size:${getComputedStyle(collapsedList).fontSize};padding-left:${getComputedStyle(collapsedList).paddingLeft};`;
+      document.body.appendChild(measure);
+
+      let visibleCount = 0;
+      for (let i = 0; i < bullets.length; i++) {
+        const li = document.createElement('li');
+        li.textContent = bullets[i];
+        measure.appendChild(li);
+        if (measure.scrollHeight > maxHeight + 1) {
+          measure.removeChild(li);
+          break;
+        }
+        visibleCount++;
+      }
+
+      if (visibleCount === bullets.length) {
+        collapsedList.innerHTML = bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('');
+        measure.remove();
+        if (expandedList) expandedList.hidden = true;
         if (lessDiv) lessDiv.hidden = true;
-      });
-    }
-  });
+        return;
+      }
+
+      measure.remove();
+
+      collapsedList.innerHTML = bullets
+        .slice(0, visibleCount)
+        .map((b) => `<li>${escapeHtml(b)}</li>`)
+        .join('');
+
+      const lastLi = document.createElement('li');
+      collapsedList.appendChild(lastLi);
+
+      const nextBullet = bullets[visibleCount] || '';
+      let lo = 0;
+      let hi = nextBullet.length;
+      while (lo < hi) {
+        const mid = Math.ceil((lo + hi) / 2);
+        lastLi.innerHTML = `${escapeHtml(nextBullet.slice(0, mid))}… <a href="#" class="show-more-link">show more</a>`;
+        if (collapsedList.scrollHeight <= maxHeight + 1) lo = mid;
+        else hi = mid - 1;
+      }
+
+      let cut = lo;
+      const space = nextBullet.lastIndexOf(' ', cut);
+      if (space > 0 && cut - space < 30) cut = space;
+
+      const truncatedTail = nextBullet.slice(0, cut).trimEnd();
+      lastLi.innerHTML = `${escapeHtml(truncatedTail)}… <a href="#" class="show-more-link">show more</a>`;
+
+      const moreLink = lastLi.querySelector('.show-more-link');
+
+      if (moreLink) {
+        moreLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          collapsedList.hidden = true;
+          if (expandedList) expandedList.hidden = false;
+          if (lessDiv) lessDiv.hidden = false;
+        });
+      }
+
+      if (lessLink) {
+        lessLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          collapsedList.hidden = false;
+          if (expandedList) expandedList.hidden = true;
+          if (lessDiv) lessDiv.hidden = true;
+        });
+      }
+    });
 
   const moreBtn = document.getElementById('show-more');
   moreBtn.hidden = projects.length <= VISIBLE;
@@ -148,7 +198,7 @@ function renderCourses(containerId, items) {
         <div class="entry-title">${escapeHtml(c.title)}</div>
         <div class="entry-meta">
           ${escapeHtml(c.provider)}
-          ${c.url ? `· <a class="entry-link" href="${c.url}" target="_blank" rel="noopener">Credential →</a>` : ''}
+          ${c.url ? `· <a class="entry-link" href="${c.url}" target="_blank" rel="noopener">Credential ↗</a>` : ''}
         </div>
       </div>`
     )

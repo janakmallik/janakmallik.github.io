@@ -2,29 +2,41 @@
     {
       "title": "RAG-Eval-Loop",
       "stack": "BGE-M3 · BM25 · Qdrant · FastAPI · Docker · DeepSeek",
-      "summary": "Production RAG with an evaluation closed loop.",
-      "details": "Hybrid RAG over 1,423 chunks from FastAPI docs and GitHub Discussions. 0.958 Recall@5 (up from 0.750 dense-only) via BM25 + dense + RRF fusion. Two-tier CI gate blocks merges below Recall@5 0.85 or faithfulness 0.85.",
+      "details": [
+        "Built a hybrid RAG system over 1,423 chunks from FastAPI docs and 514 GitHub Discussions, achieving 0.958 Recall@5 (up from 0.750 dense-only) by combining BM25 + BGE-M3 dense + RRF fusion and adding a local cross-encoder reranker for +0.093 MRR, all on a 6 GB GPU.",
+        "Designed a 15-question golden set with a two-tier CI gate (pre-push hook + GitHub Actions) that blocks merges below Recall@5 0.85 or faithfulness 0.85, achieving 100% regression detection by centralizing thresholds in config and auditing all 5 initial zero-recall questions; 4 were my own mislabeled chunks, 1 a chunking limitation (ADR-010).",
+        "Validated the LLM judge against 5 human labels, achieving faithfulness κ = 1.00 and correctness κ = 0.44, by using the judge as a regression detector; surfacing a case where the model corrected its own source chunk, exposing a golden-answer error.",
+        "Deployed a two-service Docker Compose stack (/query, /health) with Arize Phoenix OTel tracing, achieving 100% citation precision across 3 runs (DeepSeek V4.1-Flash, 31–33 citations/run), by grounding every generation in retrieved chunks and logging span-level retrieval + generation metadata."
+      ],
       "links": { "github": "https://github.com/janakmallik/RAG-Eval-Loop" }
     },
     {
       "title": "UrbanMind-AI",
       "stack": "Python · PyTorch · LightGBM · Hugging Face · MLflow",
-      "summary": "Multimodal urban scene intelligence platform.",
-      "details": "7 end-to-end pipelines across tabular, time-series, graph, text, image, video, and audio data. Key results: 0.6984 macro-F1 (BDD100K), 0.7172 mIoU (SegFormer-B0), 73.11% (HMDB-51). Caught a leaked feature-fusion result by verifying encoder provenance.",
+      "details": [
+        "Built a multimodal ML platform with 7 end-to-end pipelines (tabular, time-series, graph, text, image, video, audio), each shipped with MLflow tracking, model/dataset cards, and unit tests (81 tests, CI green); results include 0.6984 macro-F1 (BDD100K scene classification), 0.7172 mIoU (SegFormer-B0 segmentation), and 73.11% accuracy (HMDB-51 action recognition) etc.",
+        "Caught a leaked feature-fusion result by verifying encoder provenance (video-only F1 dropped from 0.9065 to 0.3862 after the fix); added per-fold scaling, per-fold temperature scaling, and bootstrap CIs, and showed audio-visual fusion gave only marginal in-domain gains and did not transfer across cities.",
+        "Built a policy-constrained LLM reporting pipeline (4-bit Qwen2.5-1.5B) that turns outputs from 7 models into decision-support reports with enforced escalation language, benchmarked against a deterministic baseline."
+      ],
       "links": { "github": "https://github.com/janakmallik/UrbanMind-AI" }
     },
     {
       "title": "UrbanGen-AI",
-      "stack": "Python · PyTorch · ResNet-50 · CycleGAN · cVAE · Stable Diffusion",
-      "summary": "Synthetic data generation & evaluation for urban scenes.",
-      "details": "Diagnostic-first generative AI pipeline using BDD100K. Day-to-night CycleGAN achieved 0.5782 nighttime residential recall with 138 synthetic samples vs 0.3605 real-only baseline (seed 42). Documented daytime trade-offs.",
+      "stack": "ResNet-50 · CycleGAN · cVAE · Stable Diffusion",
+      "details": [
+        "Designed and evaluated a diagnostic-first generative AI pipeline to investigate whether synthetic urban-scene images improve downstream recognition using BDD100K.",
+        "Implemented and compared three generative approaches: conditional VAE, Stable Diffusion Img2Img, and CycleGAN; diagnosed representation mismatch and structural-preservation failures, and developed a successful day-to-night CycleGAN pipeline. Evaluated synthetic-data augmentation using controlled ResNet-50 experiments, achieving 0.5782 nighttime residential recall with 138 synthetic samples versus 0.3605 for the real-only baseline (seed 42).",
+        "Identified the associated daytime performance trade-off, documented evaluation limitations, and built reusable diagnostics for synthetic-data quality, feature similarity, data provenance, and model robustness."
+      ],
       "links": { "github": "https://github.com/janakmallik/UrbanGen-AI" }
     },
     {
       "title": "ai-eval-engine",
       "stack": "LLMs · Quantization · LLMOps",
-      "summary": "Configurable LLM evaluation engine.",
-      "details": "Deterministic evaluators, model/prompt/dataset version tracking, experiment comparison, and structured JSON reporting for nested calls, retrieval, errors, latency, token usage, and cost.",
+      "details": [
+        "one good llm project with making it runable in smaller devicess too and the papers project is cancel. now first rag, mcp and agent based project and lastly a final good LLMs project.",
+        "Featured configurable deterministic evaluators, model/prompt/dataset version tracking, experiment comparison, and structured JSON reporting for nested operations, model and tool calls, retrieval, errors, latency, token usage, and cost. RAG evaluation including relevance, faithfulness, and answer similarity, alongside baseline comparisons, regression detection, and configurable quality gates for retrieval and generation quality."
+      ],
       "links": { "github": "https://github.com/janakmallik/ai-eval-engine" }
     }
   ]

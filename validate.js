@@ -8,10 +8,11 @@ const path = require('path');
 const FILES = {
   'projects.json': {
     type: 'array',
-    required: ['title', 'stack', 'summary', 'details'],
+    required: ['title', 'stack', 'details'],
     optional: ['links'],
     unique: 'title',
     urlFields: ['links.github'],
+    arrayFields: ['details'],
   },
   'uni-projects.json': {
     type: 'array',
