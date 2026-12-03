@@ -137,3 +137,42 @@ fetch('uni-projects.json')
       .join('');
   })
   .catch((err) => console.error('Could not load uni-projects.json:', err));
+  
+  /* ---------- RESEARCH + THESES ---------- */
+  fetch('research.json')
+    .then((r) => r.json())
+    .then((data) => {
+      // Papers
+      const rEl = document.getElementById('research-list');
+      if (rEl) {
+        rEl.innerHTML = (data.papers || [])
+          .map(
+            (p) => `
+            <div class="entry">
+              <div class="entry-title">${escapeHtml(p.title)}</div>
+              <div class="entry-meta">
+                ${escapeHtml(p.meta || '')} · DOI:
+                <a href="${p.doiUrl}" target="_blank" rel="noopener">${escapeHtml(p.doi)}</a>
+                ${p.project ? `· done under <a href="${p.project.url}" target="_blank" rel="noopener">${escapeHtml(p.project.label)}</a>` : ''}
+              </div>
+            </div>`
+          )
+          .join('');
+      }
+  
+      // Theses
+      const tEl = document.getElementById('theses-list');
+      if (tEl) {
+        tEl.innerHTML = (data.theses || [])
+          .map(
+            (t) => `
+            <li>
+              ${escapeHtml(t.title)}
+              ${t.link ? `· <a href="${t.link.url}" target="_blank" rel="noopener">${escapeHtml(t.link.label)}</a>` : ''}
+              ${t.note ? `<br><span class="muted">${escapeHtml(t.note)}</span>` : ''}
+            </li>`
+          )
+          .join('');
+      }
+    })
+    .catch((err) => console.error('Could not load research.json:', err));

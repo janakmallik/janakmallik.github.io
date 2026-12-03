@@ -251,3 +251,15 @@ details.section > .content {
 @media (max-width: 640px) {
   .container { padding-left: 1.25rem; padding-right: 1.25rem; }
 }
+
+/* ---------- COURSES 2-COL ---------- */
+#specializations,
+#short-courses {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 1.5rem;   /* row-gap 0 keeps entry borders tight */
+}
+@media (max-width: 640px) {
+  #specializations,
+  #short-courses { grid-template-columns: 1fr; }
+}

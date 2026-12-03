@@ -1,0 +1,31 @@
+{
+    "papers": [
+      {
+        "title": "CycleGAN-Based Nighttime Augmentation for BDD100K Urban Scene Classification: Residential Recall Gains and Daytime Costs",
+        "meta": "Preprint",
+        "doi": "10.5281/zenodo.24455196",
+        "doiUrl": "https://zenodo.org/records/24455196",
+        "project": {
+          "label": "UrbanGen-AI",
+          "url": "https://github.com/janakmallik/UrbanGen-AI"
+        }
+      }
+    ],
+    "theses": [
+      {
+        "title": "A Machine Learning Approach for Green Space Extraction in Residential Areas of Dhaka through Satellite Images.",
+        "link": {
+          "label": "Final Report",
+          "url": "https://drive.google.com/file/d/1DTx_7rDoe_2lhizpA1_FZjSuawQP8wpf/view?usp=sharing"
+        }
+      },
+      {
+        "title": "A Comparative Study of Deep Learning Models for Bengali Tech Product Reviews Sentiment Analysis.",
+        "link": {
+          "label": "GitHub Repo",
+          "url": "https://github.com/janakmallik/Bengali-Online-Product-Review-Sentiment-Analysis"
+        },
+        "note": "(We also prepared a dataset of 4,000.)"
+      }
+    ]
+  }
