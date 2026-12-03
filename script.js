@@ -155,6 +155,15 @@ function render() {
           collapsedList.hidden = false;
           if (expandedList) expandedList.hidden = true;
           if (lessDiv) lessDiv.hidden = true;
+
+          // Scroll the card back into view, centered
+          const card = body.closest('.card');
+          if (card) {
+            const rect = card.getBoundingClientRect();
+            const cardCenterY = rect.top + window.scrollY + rect.height / 2;
+            const targetY = cardCenterY - window.innerHeight * 0.35;
+            window.scrollTo({ top: targetY, behavior: 'smooth' });
+          }
         });
       }
     });
