@@ -3,7 +3,7 @@ const themeBtn = document.getElementById('theme-toggle');
 const root = document.documentElement;
 
 function syncThemeIcon() {
-  themeBtn.textContent = root.dataset.theme === 'dark' ? '☀' : '☾';
+  themeBtn.textContent = root.dataset.theme === 'dark' ? '☀' : '⏾';
 }
 syncThemeIcon();
 

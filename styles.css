@@ -38,8 +38,26 @@ body {
 
 h1, h2, h3 { line-height: 1.25; margin: 0 0 0.5rem; }
 h1 { font-size: 2.5rem; line-height: 1.15; }
-h2 { font-size: 1.25rem; margin-top: 3rem; margin-bottom: 1rem; }
+/* h2 { font-size: 1.7rem; margin-top: 3rem; margin-bottom: 1rem; } */
 h3 { font-size: 1.05rem; }
+h2 {
+  font-size: 1.7rem;
+  margin: 3rem 0 1rem;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5em;
+  /* text-transform: uppercase; */
+  /* letter-spacing: 0.02em; */
+}
+h2::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background-image: radial-gradient(circle, var(--text) 1px, transparent 1px);
+  background-size: 6px 2px;
+  background-repeat: repeat-x;
+  margin-bottom: 0.2em;
+}
 
 p { margin: 0 0 0.75rem; }
 a { color: var(--accent); text-decoration: none; }
@@ -54,15 +72,15 @@ a:hover { text-decoration: underline; }
   z-index: 10;
   width: 2.5rem;
   height: 2.5rem;
-  border: 1px solid var(--border);
+  border: none;
   border-radius: 50%;
-  background: var(--card-bg);
-  color: var(--text);
+  background: var(--text);
+  color: var(--bg);
   font-size: 1.1rem;
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s;
+  transition: background 0.2s;
 }
-#theme-toggle:hover { border-color: var(--accent); }
+#theme-toggle:hover { background: var(--accent); color: #fff; }
 
 /* ---------- HERO ---------- */
 .hero {
@@ -170,10 +188,7 @@ footer {
 .section {
   margin-top: 2.5rem;
 }
-.section > h2 {
-  font-size: 1.25rem;
-  margin: 0 0 1rem;
-}
+/* .section > h2 { font-size: 1.7rem; margin-top: 3rem; margin-bottom: 1rem; } */
 
 /* ---------- COLLAPSIBLE SECTIONS ---------- */
 details.section {
@@ -318,13 +333,13 @@ details.section > .content {
   z-index: 10;
   width: 2.5rem;
   height: 2.5rem;
-  border: 1px solid var(--border);
+  border: none;
   border-radius: 50%;
-  background: var(--card-bg);
-  color: var(--text);
+  background: var(--text);
+  color: var(--bg);
   font-size: 1.1rem;
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s, opacity 0.2s;
+  transition: background 0.2s, opacity 0.2s;
 }
-#back-to-top:hover { border-color: var(--accent); }
+#back-to-top:hover { background: var(--accent); color: #fff; }
 #back-to-top[hidden] { display: none; }
