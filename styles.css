@@ -31,7 +31,7 @@ body {
 }
 
 .container {
-  max-width: 720px;
+  max-width: 900px;
   margin: 0 auto;
   padding: 2.5rem 1.25rem 3rem;
 }
@@ -167,4 +167,87 @@ footer {
   .hero { flex-direction: column; text-align: center; }
   .links { justify-content: center; }
   .grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- SECTIONS (always visible) ---------- */
+.section {
+  margin-top: 2.5rem;
+}
+.section > h2 {
+  font-size: 1.25rem;
+  margin: 0 0 1rem;
+}
+
+/* ---------- COLLAPSIBLE SECTIONS ---------- */
+details.section {
+  margin-top: 2.5rem;
+}
+details.section > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  padding: 0.25rem 0;
+  user-select: none;
+}
+details.section > summary::-webkit-details-marker { display: none; }
+details.section > summary::after {
+  content: "▾";
+  font-size: 0.8rem;
+  color: var(--muted);
+  transition: transform 0.2s;
+  margin-left: auto;
+}
+details.section[open] > summary::after { transform: rotate(180deg); }
+details.section > summary:hover { color: var(--accent); }
+details.section > .content {
+  padding-top: 0.75rem;
+}
+
+/* ---------- ENTRY LISTS (courses, research, etc.) ---------- */
+.entry {
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.95rem;
+}
+.entry:last-child { border-bottom: none; }
+.entry-title { font-weight: 600; }
+.entry-meta {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-top: 0.15rem;
+}
+.entry-link { white-space: nowrap; }
+
+/* ---------- THESES / SIMPLE LIST ---------- */
+.bullet-list {
+  padding-left: 1.1rem;
+  margin: 0;
+}
+.bullet-list li {
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+}
+
+/* ---------- SKILL CHIPS ---------- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.chip {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.82rem;
+  color: var(--text);
+}
+
+/* ---------- MOBILE PADDING TWEAK ---------- */
+@media (max-width: 640px) {
+  .container { padding-left: 1.25rem; padding-right: 1.25rem; }
 }

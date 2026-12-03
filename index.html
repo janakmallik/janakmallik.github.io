@@ -44,7 +44,7 @@
         </nav>
       </div>
     </header>
-
+  
     <!-- ABOUT -->
     <section id="about">
       <h2>About</h2>
@@ -54,7 +54,7 @@
         and ship reproducible pipelines.
       </p>
     </section>
-
+  
     <!-- PROJECTS -->
     <section id="projects">
       <h2>Projects</h2>
@@ -63,21 +63,109 @@
         <button id="show-more" hidden>Show more</button>
       </div>
     </section>
-
+  
     <!-- EDUCATION -->
     <section id="education">
       <h2>Education</h2>
       <p>
-        <strong>BSc in CSE</strong> · Ahsanullah University of Science and Technology<br>
-        <span class="muted">2019–2024 · CGPA 3.506/4</span>
+        <strong>BSc in Computer Science and Engineering</strong> · CGPA 3.506/4<br>
+        Ahsanullah University of Science and Technology (AUST), Dhaka ·
+        <a href="https://www.aust.edu/" target="_blank" rel="noopener">aust.edu</a><br>
+        <span class="muted">Dec 2019 – Apr 2024</span>
       </p>
     </section>
-
+  
+    <!-- SKILLS -->
+    <section class="section" id="skills">
+      <summary>Skills</summary>
+      <div class="content">
+        <div class="chips">
+          <span class="chip">Python</span>
+          <span class="chip">PyTorch</span>
+          <span class="chip">scikit-learn</span>
+          <span class="chip">LightGBM</span>
+          <span class="chip">Hugging Face</span>
+          <span class="chip">LangChain</span>
+          <span class="chip">LangGraph</span>
+          <span class="chip">RAG</span>
+          <span class="chip">LLMs</span>
+          <span class="chip">Quantization</span>
+          <span class="chip">MLflow</span>
+          <span class="chip">FastAPI</span>
+          <span class="chip">Docker</span>
+          <span class="chip">Qdrant</span>
+          <span class="chip">OpenCV</span>
+          <span class="chip">SQL / PL/SQL</span>
+          <span class="chip">Java</span>
+          <span class="chip">C# / ASP.NET MVC</span>
+          <span class="chip">HTML / CSS / JS</span>
+          <span class="chip">PHP / MySQL</span>
+        </div>
+        <p class="entry-meta" style="margin-top:0.75rem;">
+          Edit the chips directly in <code>index.html</code>.
+        </p>
+      </div>
+    </section>
+  
+    <!-- UNIVERSITY PROJECTS -->
+    <section class="section" id="uni-projects">
+      <summary>University Projects</summary>
+      <div class="content">
+        <ul id="uni-projects-list" class="bullet-list"></ul>
+      </div>
+    </section>
+  
+    <!-- COURSES (rendered from courses.json) -->
+    <section class="section" id="courses">
+      <summary>Online Courses</summary>
+      <div class="content">
+        <div id="specializations"></div>
+        <p style="margin:1.25rem 0 0.4rem; font-weight:600;">Short Courses</p>
+        <div id="short-courses"></div>
+      </div>
+    </section>
+  
+    <!-- RESEARCH -->
+    <section class="section" id="research">
+      <summary>Research</summary>
+      <div class="content">
+        <div class="entry">
+          <div class="entry-title">
+            CycleGAN-Based Nighttime Augmentation for BDD100K Urban Scene Classification:
+            Residential Recall Gains and Daytime Costs
+          </div>
+          <div class="entry-meta">
+            Preprint · DOI:
+            <a href="https://zenodo.org/records/24455196" target="_blank" rel="noopener">10.5281/zenodo.24455196</a>
+            · done under <a href="https://github.com/janakmallik/UrbanGen-AI" target="_blank" rel="noopener">UrbanGen-AI</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  
+    <!-- THESES -->
+    <section class="section" id="theses">
+      <summary>University Theses</summary>
+      <div class="content">
+        <ul class="bullet-list">
+          <li>
+            A Machine Learning Approach for Green Space Extraction in Residential Areas of Dhaka through Satellite Images.
+            · <a href="https://drive.google.com/file/d/1DTx_7rDoe_2lhizpA1_FZjSuawQP8wpf/view?usp=sharing" target="_blank" rel="noopener">Final Report</a>
+          </li>
+          <li>
+            A Comparative Study of Deep Learning Models for Bengali Tech Product Reviews Sentiment Analysis.
+            · <a href="https://github.com/janakmallik/Bengali-Online-Product-Review-Sentiment-Analysis" target="_blank" rel="noopener">GitHub Repo</a>
+            <br><span class="muted">(We also prepared a dataset of 4,000.)</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+  
     <!-- FOOTER -->
     <footer>
       <p class="muted">© <span id="year"></span> Janak Mallik</p>
     </footer>
-
+  
   </main>
 
   <script src="script.js"></script>

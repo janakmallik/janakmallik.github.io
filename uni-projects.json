@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Database – TICKETZY",
+    "stack": "SQL · Java",
+    "summary": "Movie ticket management software to allocate seats by available dates and screens for multiple movies.",
+    "url": "https://github.com/janakmallik/Movie-Ticket-Management-System"
+  },
+  {
+    "title": "ASP.NET (MVC) – EbookCafe",
+    "stack": "ASP.NET (MVC) · C#",
+    "summary": "E-books store with review facility and multiple admin controls.",
+    "url": "https://github.com/janakmallik/EbookCafe-site-online-store-project"
+  },
+  {
+    "title": "DDBS – School Management System",
+    "stack": "PL/SQL",
+    "summary": "Database with distributed system to manage school across different branches.",
+    "url": "https://github.com/janakmallik/dds-project-CSE4126"
+  },
+  {
+    "title": "Web Dev – Online Clothing Shop",
+    "stack": "HTML · CSS · Bootstrap 5 · PHP · MySQL",
+    "summary": "Clothing brand website with shopping experience and admin control.",
+    "url": "https://github.com/janakmallik/3.1_webProject"
+  },
+  {
+    "title": "I-Graphics – Heroes of The Galaxy",
+    "stack": "C++ · I-Graphics",
+    "summary": "Spaceship game for defending the planet by shooting asteroids and enemy spacecraft.",
+    "url": "https://github.com/janakmallik/HEROES-OF-THE-GALAXY"
+  }
+]

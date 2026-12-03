@@ -26,40 +26,5 @@
       "summary": "Configurable LLM evaluation engine.",
       "details": "Deterministic evaluators, model/prompt/dataset version tracking, experiment comparison, and structured JSON reporting for nested calls, retrieval, errors, latency, token usage, and cost.",
       "links": { "github": "https://github.com/janakmallik/ai-eval-engine" }
-    },
-    {
-      "title": "TICKETZY",
-      "stack": "SQL · Java",
-      "summary": "Movie ticket management system.",
-      "details": "Allocates seats by available dates and screens for multiple movies.",
-      "links": { "github": "https://github.com/janakmallik" }
-    },
-    {
-      "title": "EbookCafe",
-      "stack": "ASP.NET MVC · C#",
-      "summary": "E-books store with reviews and admin controls.",
-      "details": "Built with ASP.NET MVC and C#, includes a review facility and multiple admin roles.",
-      "links": { "github": "https://github.com/janakmallik" }
-    },
-    {
-      "title": "School Management System",
-      "stack": "PL/SQL",
-      "summary": "Distributed school management database.",
-      "details": "Database with a distributed system to manage schools across different branches.",
-      "links": { "github": "https://github.com/janakmallik" }
-    },
-    {
-      "title": "Online Clothing Shop",
-      "stack": "HTML · CSS · Bootstrap 5 · PHP · MySQL",
-      "summary": "Clothing brand website with shopping experience.",
-      "details": "Full shopping experience with admin control for managing products and orders.",
-      "links": { "github": "https://github.com/janakmallik" }
-    },
-    {
-      "title": "Heroes of The Galaxy",
-      "stack": "C++ · I-Graphics",
-      "summary": "Spaceship defense game.",
-      "details": "Defend your planet by shooting down asteroids and enemy spacecraft.",
-      "links": { "github": "https://github.com/janakmallik" }
     }
   ]

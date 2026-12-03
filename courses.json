@@ -1,0 +1,66 @@
+{
+    "specializations": [
+      {
+        "title": "Machine Learning Specialization",
+        "provider": "Coursera (DeepLearning.AI, Stanford University)",
+        "url": "https://www.coursera.org/account/accomplishments/specialization/N55EXK3QKPER"
+      },
+      {
+        "title": "Deep Learning Specialization",
+        "provider": "Coursera (DeepLearning.AI)",
+        "url": "https://www.coursera.org/account/accomplishments/specialization/SW2CY9M5MY48"
+      },
+      {
+        "title": "Advanced Deep Learning Architectures Specialization",
+        "provider": "Coursera (Board Infinity)",
+        "url": "https://www.coursera.org/account/accomplishments/specialization/AQ6UW306FDBW"
+      },
+      {
+        "title": "Machine Learning in Production",
+        "provider": "Coursera (DeepLearning.AI)",
+        "url": "https://www.coursera.org/account/accomplishments/verify/RANWTU8483D4"
+      }
+    ],
+    "shortCourses": [
+      {
+        "title": "Building Systems with the ChatGPT API",
+        "provider": "DeepLearning.AI (OpenAI)",
+        "url": "https://learn.deeplearning.ai/accomplishments/a660cb65-5356-41e1-a28b-6971b4b047f3"
+      },
+      {
+        "title": "Introduction to LangChain — Python",
+        "provider": "LangChain Academy",
+        "url": "https://academy.langchain.com/certificates/afk6zmat1e"
+      },
+      {
+        "title": "Introduction to LangGraph — Python",
+        "provider": "LangChain Academy",
+        "url": "https://academy.langchain.com/certificates/dyr4lxvfti"
+      },
+      {
+        "title": "Multi AI Agent Systems with crewAI",
+        "provider": "DeepLearning.AI (CrewAI)",
+        "url": "https://learn.deeplearning.ai/accomplishments/cc61cc89-7c79-444d-bfd6-0badee9fd2f8"
+      },
+      {
+        "title": "Introducing Multimodal Llama 3.2",
+        "provider": "DeepLearning.AI (Meta)",
+        "url": "https://learn.deeplearning.ai/accomplishments/64538227-aac0-40a8-9221-d03bef67b7b9"
+      },
+      {
+        "title": "Finetuning Large Language Models",
+        "provider": "DeepLearning.AI (Lamini)",
+        "url": "https://learn.deeplearning.ai/accomplishments/56c83372-31f3-4c81-985b-9a2acd3d03d0"
+      },
+      {
+        "title": "Quantization Fundamentals with Hugging Face",
+        "provider": "DeepLearning.AI (Hugging Face)",
+        "url": "https://learn.deeplearning.ai/accomplishments/a191dd19-ac1f-4c22-b2d2-5f8a0d28f527"
+      },
+      {
+        "title": "Quantization in Depth",
+        "provider": "DeepLearning.AI (Hugging Face)",
+        "url": "https://learn.deeplearning.ai/accomplishments/bb3f18f3-c30c-4005-9246-d107a77395a6"
+      }
+    ]
+  }

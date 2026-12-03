@@ -87,3 +87,53 @@ function escapeHtml(s = '') {
 
 /* ---------- YEAR ---------- */
 document.getElementById('year').textContent = new Date().getFullYear();
+
+/* ---------- COURSES ---------- */
+function renderCourses(containerId, items) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  if (!items || items.length === 0) {
+    el.innerHTML = '<p class="muted">Nothing here yet.</p>';
+    return;
+  }
+  el.innerHTML = items
+    .map(
+      (c) => `
+      <div class="entry">
+        <div class="entry-title">${escapeHtml(c.title)}</div>
+        <div class="entry-meta">
+          ${escapeHtml(c.provider)}
+          ${c.url ? `· <a class="entry-link" href="${c.url}" target="_blank" rel="noopener">Credential →</a>` : ''}
+        </div>
+      </div>`
+    )
+    .join('');
+}
+
+fetch('courses.json')
+  .then((r) => r.json())
+  .then((data) => {
+    renderCourses('specializations', data.specializations);
+    renderCourses('short-courses', data.shortCourses);
+  })
+  .catch((err) => console.error('Could not load courses.json:', err));
+  
+  /* ---------- UNIVERSITY PROJECTS ---------- */
+fetch('uni-projects.json')
+  .then((r) => r.json())
+  .then((data) => {
+    const el = document.getElementById('uni-projects-list');
+    if (!el) return;
+    el.innerHTML = data
+      .map(
+        (p) => `
+        <li>
+          <strong>${escapeHtml(p.title)}</strong>
+          ${p.url ? `· <a href="${p.url}" target="_blank" rel="noopener">GitHub Repo</a>` : ''}
+          <br>
+          <span class="muted">${escapeHtml(p.stack)}${p.summary ? `. ${escapeHtml(p.summary)}` : ''}</span>
+        </li>`
+      )
+      .join('');
+  })
+  .catch((err) => console.error('Could not load uni-projects.json:', err));
