@@ -44,13 +44,14 @@
         <p class="tagline">AI/ML Engineer · Dhaka, Bangladesh</p>
         <!-- <p class="tagline">janakmallikhq@gmail.com</p> -->
         <nav class="links">
-          <a href="https://github.com/janakmallik" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://linkedin.com/in/janakmallik" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://x.com/janakmallik" target="_blank" rel="noopener">X (twitter)</a>
-          <a href="mailto:janakmallikhq@gmail.com">Email</a>
-          <a href="https://orcid.org/0009-0000-0424-0229" target="_blank" rel="noopener">ORCID</a>
-          <a href="https://scholar.google.com/citations?user=nIfldQ0AAAAJ&hl=en&authuser=3" target="_blank" rel="noopener">Scholar</a>
-          <a href="https://drive.google.com/drive/folders/1v40pRC5sNeeTCD0WyHafE4PFO4ym25MT?usp=sharing" target="_blank" rel="noopener">Resume <span class="muted">(Google Drive</span>↗<span class="muted">)</span></a>
+          <a href="https://github.com/janakmallik" target="_blank" rel="noopener">GitHub<span style="color: var(--text);">@janakmallik</span></a>
+          <a href="https://linkedin.com/in/janakmallik" target="_blank" rel="noopener">LinkedIn<span style="color: var(--text);">@in/janakmallik</span></a>
+          <a href="https://x.com/janakmallik" target="_blank" rel="noopener">&#120143;<span style="color: var(--text);">@janakmallik</span> <span class="muted">(twitter)</span></a>
+          <!-- <a href="mailto:janakmallikhq@gmail.com">Email: janakmallikhq@gmail.com</a> -->
+          <a href="mailto:janakmallikhq@gmail.com">Email: <span style="color: var(--text);">janakmallikhq@gmail.com</span></a>
+          <a href="https://orcid.org/0009-0000-0424-0229" target="_blank" rel="noopener">ORCID: <span style="color: var(--text);">0009-0000-0424-0229</span></a>
+          <a href="https://scholar.google.com/citations?user=nIfldQ0AAAAJ&hl=en&authuser=3" target="_blank" rel="noopener">Google Scholar</a>
+          <a href="https://drive.google.com/drive/folders/1v40pRC5sNeeTCD0WyHafE4PFO4ym25MT?usp=sharing" target="_blank" rel="noopener">Resume <span class="muted">(Google Drive Folder</span>↗<span class="muted">)</span></a>
         </nav>
       </div>
     </header>
@@ -70,10 +71,17 @@
       <h2>AI/ML Projects</h2>
       <div id="projects-grid" class="grid" data-show-all="false"></div>
       <div class="more-wrap">
-        <button id="show-more" hidden>Show more</button>
+        <button id="show-more" class="btn-more" hidden>Show more</button>
       </div>
     </section>
-  
+
+    <!-- RESEARCH -->
+    <section class="section" id="research">
+      <h2>Research</h2>
+      <div id="research-list"></div>
+      <!-- <ul id="research-list" class="bullet-list"></ul> -->
+    </section>
+
     <!-- EDUCATION -->
     <section id="education">
       <h2>Education</h2>
@@ -85,6 +93,23 @@
       </p>
     </section>
   
+    <!-- COURSES (rendered from courses.json) -->
+    <section class="section" id="courses">
+      <!-- <h2>Online Courses</h2> -->
+      <div class="content">
+      <h2>Online Courses</h2>
+      <div id="specializations"></div>
+      <div class="more-wrap">
+        <button id="show-more-specs" class="btn-more" hidden>Show more</button>
+      </div>
+      <h2>Short Courses</h2>
+      <div id="short-courses"></div>
+      <div class="more-wrap">
+        <button id="show-more-short" class="btn-more" hidden>Show more</button>
+      </div>
+      </div>
+    </section>
+
     <!-- SKILLS -->
     <section class="section" id="skills">
       <h2>Skills</h2>
@@ -123,23 +148,6 @@
       <div class="content">
         <ul id="uni-projects-list" class="bullet-list"></ul>
       </div>
-    </section>
-  
-    <!-- COURSES (rendered from courses.json) -->
-    <section class="section" id="courses">
-      <h2>Online Courses</h2>
-      <div class="content">
-        <div id="specializations"></div>
-        <h2>Short Courses</h2>
-        <div id="short-courses"></div>
-      </div>
-    </section>
-  
-    <!-- RESEARCH -->
-    <section class="section" id="research">
-      <h2>Research</h2>
-      <div id="research-list"></div>
-      <!-- <ul id="research-list" class="bullet-list"></ul> -->
     </section>
 
     <!-- THESES -->

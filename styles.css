@@ -109,7 +109,7 @@ a:hover { text-decoration: underline; }
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem 1rem;
+  gap: 0.4rem 1.5rem;
   font-size: 0.95rem;
 }
 
@@ -156,7 +156,7 @@ a:hover { text-decoration: underline; }
 
 /* ---------- SHOW MORE ---------- */
 .more-wrap { text-align: center; margin-top: 1.5rem; }
-#show-more {
+.btn-more {
   background: none;
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -166,7 +166,7 @@ a:hover { text-decoration: underline; }
   cursor: pointer;
   transition: border-color 0.2s;
 }
-#show-more:hover { border-color: var(--accent); }
+.btn-more:hover { border-color: var(--accent); }
 
 /* ---------- FOOTER ---------- */
 footer {

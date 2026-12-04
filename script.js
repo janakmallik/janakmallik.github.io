@@ -193,14 +193,21 @@ function escapeHtml(s = '') {
 document.getElementById('year').textContent = new Date().getFullYear();
 
 /* ---------- COURSES ---------- */
-function renderCourses(containerId, items) {
+const COURSES_VISIBLE = 8;
+let allSpecs = [];
+let allShort = [];
+let specsShowAll = false;
+let shortShowAll = false;
+
+function renderCoursesList(containerId, items, showAll) {
   const el = document.getElementById(containerId);
   if (!el) return;
   if (!items || items.length === 0) {
     el.innerHTML = '<p class="muted">Nothing here yet.</p>';
     return;
   }
-  el.innerHTML = items
+  const list = showAll ? items : items.slice(0, COURSES_VISIBLE);
+  el.innerHTML = list
     .map(
       (c) => `
       <div class="entry">
@@ -214,11 +221,45 @@ function renderCourses(containerId, items) {
     .join('');
 }
 
+function renderAllCourses() {
+  renderCoursesList('specializations', allSpecs, specsShowAll);
+  renderCoursesList('short-courses', allShort, shortShowAll);
+
+  const specBtn = document.getElementById('show-more-specs');
+  if (specBtn) {
+    specBtn.hidden = allSpecs.length <= COURSES_VISIBLE;
+    specBtn.textContent = specsShowAll ? 'Show less' : 'Show more';
+  }
+
+  const shortBtn = document.getElementById('show-more-short');
+  if (shortBtn) {
+    shortBtn.hidden = allShort.length <= COURSES_VISIBLE;
+    shortBtn.textContent = shortShowAll ? 'Show less' : 'Show more';
+  }
+}
+
 fetch('courses.json')
   .then((r) => r.json())
   .then((data) => {
-    renderCourses('specializations', data.specializations);
-    renderCourses('short-courses', data.shortCourses);
+    allSpecs = data.specializations || [];
+    allShort = data.shortCourses || [];
+    renderAllCourses();
+
+    const specBtn = document.getElementById('show-more-specs');
+    if (specBtn) {
+      specBtn.addEventListener('click', () => {
+        specsShowAll = !specsShowAll;
+        renderAllCourses();
+      });
+    }
+
+    const shortBtn = document.getElementById('show-more-short');
+    if (shortBtn) {
+      shortBtn.addEventListener('click', () => {
+        shortShowAll = !shortShowAll;
+        renderAllCourses();
+      });
+    }
   })
   .catch((err) => console.error('Could not load courses.json:', err));
   
