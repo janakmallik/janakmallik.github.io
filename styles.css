@@ -275,6 +275,7 @@ details.section > .content {
 }
 
 /* ---------- COURSES 2-COL ---------- */
+#uni-projects-list,
 #specializations,
 #short-courses {
   display: grid;
@@ -282,8 +283,20 @@ details.section > .content {
   gap: 0 1.5rem;   /* row-gap 0 keeps entry borders tight */
 }
 @media (max-width: 640px) {
+  #uni-projects-list,
   #specializations,
   #short-courses { grid-template-columns: 1fr; }
+}
+
+#uni-projects-list .uni-entry-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+#uni-projects-list .uni-entry-title > span {
+  flex: 1;
+  min-width: 0;
 }
 
 /* ---------- PROJECT CARD TITLE ROW ---------- */

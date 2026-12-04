@@ -17,15 +17,41 @@ Open `projects.json`. Each entry looks like:
   "title": "Project name",
   "stack": "Tech · Tech · Tech",
   "details": [
-    "First bullet — the long lead-in. This is what's truncated on the card.",
-    "Second bullet (only visible when expanded).",
-    "Third bullet (only visible when expanded)."
+    "First bullet — the lead-in sentence that gets truncated on the card.",
+    "Second bullet — hidden until Show more."
   ],
   "links": { "github": "https://github.com/..." }
 }
 ```
 
 The grid shows up to 6 entries. If you have more, the rest are behind "Show more".
+
+## Add or edit a skill
+
+Open `skills.json` — a flat array of strings:
+
+```json
+[
+  "Python",
+  "PyTorch",
+  "scikit-learn"
+]
+```
+
+Add, remove, or reorder entries. The Skills section on the page renders in that exact order.
+
+## Edit about text
+
+Open `about.json`. Each string in `paragraphs` renders as one paragraph.
+
+```json
+{
+  "paragraphs": [
+    "First paragraph.",
+    "Second paragraph (optional)."
+  ]
+}
+```
 
 ## Validate JSON before committing
 
@@ -51,6 +77,8 @@ Edit `--bg`, `--text`, `--accent`, etc. in `styles.css` (`:root` and `[data-them
 - `uni-projects.json` — University Projects list
 - `courses.json` — Online Courses (specializations + short courses)
 - `research.json` — Research papers + theses
+- `skills.json` — Skills chips
+- `about.json` — About section paragraphs
 - `validate.js` — JSON validator (run via pre-commit hook)
 - `favicon.svg` — JM favicon
 - `assets/photo.png` — hero photo

@@ -272,12 +272,15 @@ fetch('uni-projects.json')
     el.innerHTML = data
       .map(
         (p) => `
-        <li>
-          <strong>${escapeHtml(p.title)}</strong>
-          ${p.url ? `· <a href="${p.url}" target="_blank" rel="noopener">GitHub Repo</a>` : ''}
-          <br>
-          <span class="muted">${escapeHtml(p.stack)}${p.summary ? `. ${escapeHtml(p.summary)}` : ''}</span>
-        </li>`
+        <div class="entry">
+          <div class="entry-title uni-entry-title">
+            <span>${escapeHtml(p.title)}</span>
+            ${p.url ? `<a class="card-github" href="${p.url}" target="_blank" rel="noopener">GitHub ↗</a>` : ''}
+          </div>
+          <div class="entry-meta">
+            ${escapeHtml(p.stack)}${p.summary ? `. ${escapeHtml(p.summary)}` : ''}
+          </div>
+        </div>`
       )
       .join('');
   })
@@ -379,3 +382,28 @@ fetch('uni-projects.json')
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     }
+    
+    /* ---------- SKILLS ---------- */
+    fetch('skills.json')
+      .then((r) => r.json())
+      .then((data) => {
+        const el = document.getElementById('skills-chips');
+        if (!el) return;
+        el.innerHTML = data
+          .map((skill) => `<span class="chip">${escapeHtml(skill)}</span>`)
+          .join('');
+      })
+      .catch((err) => console.error('Could not load skills.json:', err));
+      
+      /* ---------- ABOUT ---------- */
+      fetch('about.json')
+        .then((r) => r.json())
+        .then((data) => {
+          const el = document.getElementById('about-content');
+          if (!el) return;
+          const paragraphs = data.paragraphs || [];
+          el.innerHTML = paragraphs
+            .map((p) => `<p>${escapeHtml(p)}</p>`)
+            .join('');
+        })
+        .catch((err) => console.error('Could not load about.json:', err));

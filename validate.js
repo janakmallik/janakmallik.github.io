@@ -6,6 +6,20 @@ const fs = require('fs');
 const path = require('path');
 
 const FILES = {
+  'about.json': {
+    type: 'object',
+    required: ['paragraphs'],
+    optional: [],
+    unique: null,
+    urlFields: [],
+  },
+  'skills.json': {
+    type: 'array',
+    required: [],
+    optional: [],
+    unique: null,
+    urlFields: [],
+  },
   'projects.json': {
     type: 'array',
     required: ['title', 'stack', 'details'],
