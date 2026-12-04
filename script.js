@@ -14,9 +14,16 @@ themeBtn.addEventListener('click', () => {
 });
 
 /* ---------- PROJECTS ---------- */
-const VISIBLE = 6;
 const TRUNCATE = 179;
 let projects = [];
+
+function visibleCount() {
+  return window.matchMedia('(max-width: 640px)').matches ? 4 : 6;
+}
+
+function coursesVisibleCount() {
+  return window.matchMedia('(max-width: 640px)').matches ? 5 : 8;
+}
 
 fetch('projects.json')
   .then((r) => r.json())
@@ -40,7 +47,7 @@ function truncateAt(text, max) {
 function render() {
   const grid = document.getElementById('projects-grid');
   const showAll = grid.dataset.showAll === 'true';
-  const list = showAll ? projects : projects.slice(0, VISIBLE);
+  const list = showAll ? projects : projects.slice(0, visibleCount());
 
   grid.innerHTML = list
     .map((p) => {
@@ -169,8 +176,10 @@ function render() {
     });
 
   const moreBtn = document.getElementById('show-more');
-  moreBtn.hidden = projects.length <= VISIBLE;
-  moreBtn.textContent = showAll ? 'Show less' : 'Show more';
+  if (moreBtn) {
+    moreBtn.hidden = projects.length <= visibleCount();
+    moreBtn.textContent = showAll ? 'Show less' : 'Show more';
+  }
 }
 
 document.getElementById('show-more').addEventListener('click', () => {
@@ -193,7 +202,6 @@ function escapeHtml(s = '') {
 document.getElementById('year').textContent = new Date().getFullYear();
 
 /* ---------- COURSES ---------- */
-const COURSES_VISIBLE = 8;
 let allSpecs = [];
 let allShort = [];
 let specsShowAll = false;
@@ -206,7 +214,7 @@ function renderCoursesList(containerId, items, showAll) {
     el.innerHTML = '<p class="muted">Nothing here yet.</p>';
     return;
   }
-  const list = showAll ? items : items.slice(0, COURSES_VISIBLE);
+  const list = showAll ? items : items.slice(0, coursesVisibleCount());
   el.innerHTML = list
     .map(
       (c) => `
@@ -227,13 +235,13 @@ function renderAllCourses() {
 
   const specBtn = document.getElementById('show-more-specs');
   if (specBtn) {
-    specBtn.hidden = allSpecs.length <= COURSES_VISIBLE;
+    specBtn.hidden = allSpecs.length <= coursesVisibleCount();
     specBtn.textContent = specsShowAll ? 'Show less' : 'Show more';
   }
 
   const shortBtn = document.getElementById('show-more-short');
   if (shortBtn) {
-    shortBtn.hidden = allShort.length <= COURSES_VISIBLE;
+    shortBtn.hidden = allShort.length <= coursesVisibleCount();
     shortBtn.textContent = shortShowAll ? 'Show less' : 'Show more';
   }
 }
@@ -348,15 +356,17 @@ fetch('uni-projects.json')
       grid.querySelectorAll('.card').forEach((card) => {
         const title = card.querySelector('h3 > span')?.textContent;
         if (!title || !expandedTitles.has(title)) return;
-    
+
         const collapsed = card.querySelector('.card-collapsed');
         const expanded = card.querySelector('.card-expanded');
         const less = card.querySelector('.card-less');
-    
+
         if (collapsed) collapsed.hidden = true;
         if (expanded) expanded.hidden = false;
         if (less) less.hidden = false;
       });
+
+      renderAllCourses();
     }
     
     window.addEventListener('resize', () => {
