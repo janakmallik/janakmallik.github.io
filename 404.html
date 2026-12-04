@@ -5,6 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Page not found — Janak Mallik</title>
 
+  <script>
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+
+      // Set up toggle as soon as DOM is ready
+      document.addEventListener('DOMContentLoaded', function () {
+        var btn = document.getElementById('theme-toggle');
+        if (!btn) return;
+
+        function syncIcon() {
+          btn.textContent = document.documentElement.dataset.theme === 'dark' ? '☀' : '⏾';
+        }
+        syncIcon();
+
+        btn.addEventListener('click', function () {
+          var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+          document.documentElement.dataset.theme = next;
+          localStorage.setItem('theme', next);
+          syncIcon();
+        });
+      });
+    })();
+  </script>
+
   <style>
     :root {
       --bg: #ffffff;
@@ -76,40 +102,15 @@
     }
     #theme-toggle:hover { border-color: var(--accent); }
   </style>
-
-  <!-- Apply stored theme BEFORE body renders — no flash -->
-  <script>
-    (function () {
-      var saved = localStorage.getItem('theme');
-      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
-    })();
-  </script>
 </head>
 <body>
 
-  <button id="theme-toggle" aria-label="Toggle theme">⏾</button>
+  <button id="theme-toggle" aria-label="Toggle theme"></button>
 
   <div class="wrap">
     <h1>Page not found</h1>
     <p>The page you're looking for doesn't exist.</p>
     <a class="home-btn" href="/">← Go to homepage</a>
   </div>
-
-  <script>
-    var themeBtn = document.getElementById('theme-toggle');
-    var root = document.documentElement;
-
-    function syncIcon() {
-      themeBtn.textContent = root.dataset.theme === 'dark' ? '☀' : '⏾';
-    }
-    syncIcon();
-
-    themeBtn.addEventListener('click', function () {
-      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      localStorage.setItem('theme', root.dataset.theme);
-      syncIcon();
-    });
-  </script>
 </body>
 </html>
