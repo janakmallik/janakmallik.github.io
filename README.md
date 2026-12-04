@@ -1,4 +1,4 @@
-# janakmallik-site
+# janakmallik.github.io
 
 Minimalist personal website. Plain HTML/CSS/JS. No build step.
 

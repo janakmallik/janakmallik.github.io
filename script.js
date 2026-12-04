@@ -308,8 +308,8 @@ fetch('uni-projects.json')
               <div class="entry-title">${escapeHtml(p.title)}</div>
               <div class="entry-meta">
                 ${escapeHtml(p.meta || '')} · DOI:
-                <a href="${p.doiUrl}" target="_blank" rel="noopener">${escapeHtml(p.doi)}</a>
-                ${p.project ? `· done under <a href="${p.project.url}" target="_blank" rel="noopener">${escapeHtml(p.project.label)}</a>` : ''}
+                <a href="${p.doiUrl}" target="_blank" rel="noopener">${escapeHtml(p.doi)}${p.doiSource ? `<span class="muted"> (${escapeHtml(p.doiSource)}</span>↗<span class="muted">)</span>` : ''}</a>
+                ${p.project ? `· Done under <a href="${p.project.url}" target="_blank" rel="noopener">${escapeHtml(p.project.label)}${p.project.source ? `<span class="muted"> (${escapeHtml(p.project.source)}</span>↗<span class="muted">)</span>` : ' ↗'}</a>` : ''}
               </div>
             </div>`
           )
@@ -324,7 +324,7 @@ fetch('uni-projects.json')
             (t) => `
             <li>
               ${escapeHtml(t.title)}
-              ${t.link ? `· <a href="${t.link.url}" target="_blank" rel="noopener">${escapeHtml(t.link.label)}</a>` : ''}
+              ${t.link ? `· <a href="${t.link.url}" target="_blank" rel="noopener">${escapeHtml(t.link.label)}${t.link.source ? `<span class="muted"> (${escapeHtml(t.link.source)}</span>↗<span class="muted">)</span>` : ' ↗'}</a>` : ''}
               ${t.note ? `<br><span class="muted">${escapeHtml(t.note)}</span>` : ''}
             </li>`
           )
