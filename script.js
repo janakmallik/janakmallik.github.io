@@ -420,7 +420,7 @@ fetch('uni-projects.json')
         
         /* ---------- NOTES (homepage) ---------- */
         const NOTES_RAW_BASE = 'https://raw.githubusercontent.com';
-        const NOTES_CACHE_KEY = 'notes-cache-v1';
+        const NOTES_CACHE_KEY = 'notes-list-cache-v1';
         const NOTES_CACHE_TTL = 10 * 60 * 1000;
         
         async function loadHomepageNotes() {

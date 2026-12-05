@@ -1,6 +1,6 @@
 /* ---------- CONFIG ---------- */
 const RAW_BASE = 'https://raw.githubusercontent.com';
-const CACHE_KEY = 'notes-cache-v1';
+const CACHE_KEY = 'notes-full-cache-v1';
 const CACHE_TTL = 10 * 60 * 1000; // 10 minutes
 
 let allNotes = [];
@@ -169,6 +169,16 @@ function renderReader(slug) {
 
   listView.hidden = true;
   readerView.hidden = false;
+
+  if (typeof note.body !== 'string' || note.body.length === 0) {
+    article.innerHTML = `
+      <h1>${escapeHtml(note.title)}</h1>
+      <p class="note-entry-meta">${escapeHtml(formatDate(note.date))}</p>
+      <p class="muted">This note's content could not be loaded. Try refreshing the page.</p>
+    `;
+    console.warn('Missing body for note:', note.slug);
+    return;
+  }
 
   const html = marked.parse(note.body);
   article.innerHTML = `
