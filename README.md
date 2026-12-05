@@ -53,6 +53,49 @@ Open `about.json`. Each string in `paragraphs` renders as one paragraph.
 }
 ```
 
+## Add a note
+
+Notes are markdown files that live in other GitHub repos. This site pulls them at runtime.
+
+**1. Write the note** in the other repo (e.g. `UrbanGen-AI/docs/my-note.md`):
+
+```markdown
+---
+title: "My note title"
+date: 2025-12-05
+summary: "One-line summary shown on the card."
+---
+
+Content in Markdown.
+```
+
+**2. Register it** in `notes.json` — add the path to the source's `files` array:
+
+```json
+{
+  "sources": [
+    {
+      "repo": "janakmallik/UrbanGen-AI",
+      "branch": "main",
+      "files": [
+        "docs/test-note-from-urbangen.md",
+        "docs/my-note.md"
+      ]
+    }
+  ],
+  "highlighted": ["test-note-from-urbangen", "my-note"],
+  "perPage": 10
+}
+```
+
+- **`files`** — every note you want on the site
+- **`highlighted`** — slugs (filenames without `.md`) shown on homepage; 3 max render
+- **`perPage`** — notes per page on `/notes/` (default 10)
+
+**3. Commit both** — the note to its repo, `notes.json` to this repo. Live in ~1 minute.
+
+Add another repo by appending to `sources` — same shape.
+
 ## Validate JSON before committing
 
 A pre-commit hook runs `node validate.js` when any `.json` file is staged.

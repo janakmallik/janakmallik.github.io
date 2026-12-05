@@ -417,3 +417,102 @@ fetch('uni-projects.json')
             .join('');
         })
         .catch((err) => console.error('Could not load about.json:', err));
+        
+        /* ---------- NOTES (homepage) ---------- */
+        const NOTES_RAW_BASE = 'https://raw.githubusercontent.com';
+        const NOTES_CACHE_KEY = 'notes-cache-v1';
+        const NOTES_CACHE_TTL = 10 * 60 * 1000;
+        
+        async function loadHomepageNotes() {
+          const container = document.getElementById('notes-home-list');
+          if (!container) return;
+        
+          try {
+            let notes = null;
+            try {
+              const c = JSON.parse(localStorage.getItem(NOTES_CACHE_KEY) || 'null');
+              if (c && Date.now() - c.time < NOTES_CACHE_TTL) notes = c.notes;
+            } catch (e) {}
+        
+            let config = null;
+            if (!notes) {
+              const cfgRes = await fetch('notes.json');
+              config = await cfgRes.json();
+        
+              const tasks = [];
+              config.sources.forEach((source) => {
+                source.files.forEach((path) => {
+                  const url = `${NOTES_RAW_BASE}/${source.repo}/${source.branch}/${path}`;
+                  tasks.push(
+                    fetch(url)
+                      .then((r) => (r.ok ? r.text() : Promise.reject(r.status)))
+                      .then((raw) => {
+                        const match = raw.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n?([\s\S]*)$/);
+                        const meta = { title: '', date: '', summary: '' };
+                        let body = raw;
+                        if (match) {
+                          body = match[2];
+                          match[1].split(/\r?\n/).forEach((line) => {
+                            const m = line.match(/^(\w+):\s*"?([^"]*)"?\s*$/);
+                            if (m) meta[m[1]] = m[2];
+                          });
+                        }
+                        return {
+                          slug: path.split('/').pop().replace(/\.md$/, ''),
+                          title: meta.title || path.split('/').pop().replace(/\.md$/, ''),
+                          date: meta.date || '',
+                          summary: meta.summary || ''
+                        };
+                      })
+                  );
+                });
+              });
+        
+              notes = await Promise.all(tasks);
+              notes.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+              localStorage.setItem(NOTES_CACHE_KEY, JSON.stringify({ time: Date.now(), notes }));
+            } else if (!config) {
+              const cfgRes = await fetch('notes.json');
+              config = await cfgRes.json();
+            }
+        
+            const highlighted = new Set(config.highlighted || []);
+            const pinned = notes.filter((n) => highlighted.has(n.slug)).slice(0, 3);
+        
+            if (pinned.length === 0) {
+              container.innerHTML = '<p class="muted">No notes yet.</p>';
+              return;
+            }
+        
+            const fmt = (iso) => {
+              if (!iso) return '';
+              const d = new Date(iso);
+              if (isNaN(d)) return iso;
+              return d.toLocaleDateString('en-GB', { year: 'numeric', month: 'short', day: 'numeric' });
+            };
+        
+            container.innerHTML = pinned
+              .map((n) => `
+                <div class="note-entry">
+                  <h3 class="note-entry-title">
+                    <a href="notes/#${escapeHtml(n.slug)}">${escapeHtml(n.title)}</a>
+                  </h3>
+                  <p class="note-entry-meta">${escapeHtml(fmt(n.date))}</p>
+                  ${n.summary ? `<p class="note-entry-summary">${escapeHtml(n.summary)}</p>` : ''}
+                  <div class="note-entry-footer">
+                    <a href="notes/#${escapeHtml(n.slug)}">read full ↗</a>
+                  </div>
+                </div>
+              `)
+              .join('');
+        
+            const seeAll = document.getElementById('notes-see-all');
+            if (seeAll && notes.length > 3) seeAll.hidden = false;
+        
+          } catch (err) {
+            console.error('Could not load homepage notes:', err);
+            container.innerHTML = '<p class="muted">Could not load notes.</p>';
+          }
+        }
+        
+        loadHomepageNotes();

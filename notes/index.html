@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notes — Janak Mallik</title>
+  <meta name="description" content="Notes on AI/ML engineering, evaluation, and reproducible pipelines.">
+
+  <script>
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="notes.css">
+</head>
+<body>
+
+  <button id="theme-toggle" aria-label="Toggle theme">⏾</button>
+  <a href="../index.html" class="back-home">← Back to site</a>
+
+  <main class="container">
+
+    <div id="notes-list-view">
+      <h1>Notes</h1>
+      <p class="muted">Short notes on AI/ML engineering — evaluation bugs, reproducible pipelines, and things I learned the hard way.</p>
+      <div id="notes-list"></div>
+      <div id="notes-pagination" class="more-wrap" hidden></div>
+    </div>
+
+    <div id="notes-reader-view" hidden>
+      <a href="./" class="back-to-list">← All notes</a>
+      <article id="notes-article"></article>
+    </div>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+  <script src="notes.js"></script>
+</body>
+</html>

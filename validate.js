@@ -6,6 +6,13 @@ const fs = require('fs');
 const path = require('path');
 
 const FILES = {
+  'notes.json': {
+    type: 'object',
+    required: ['sources', 'highlighted'],
+    optional: ['perPage'],
+    unique: null,
+    urlFields: [],
+  },
   'about.json': {
     type: 'object',
     required: ['paragraphs'],

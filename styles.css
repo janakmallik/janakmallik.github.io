@@ -357,3 +357,49 @@ details.section > .content {
 }
 #back-to-top:hover { background: var(--accent); color: #fff; }
 #back-to-top[hidden] { display: none; }
+
+/* ---------- HOMEPAGE NOTES ---------- */
+#notes-home-list {
+  margin-top: 0;
+}
+
+.note-entry {
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--border);
+}
+/* .note-entry:last-child { border-bottom: none; } */
+
+.note-entry-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0 0 0.2rem;
+  color: var(--text);
+}
+.note-entry-title a {
+  color: inherit;
+  text-decoration: none;
+}
+.note-entry-title a:hover { text-decoration: underline; }
+
+.note-entry-meta {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin: 0 0 0.5rem;
+}
+
+.note-entry-summary {
+  font-size: 0.95rem;
+  margin: 0 0 0.5rem;
+  color: var(--text);
+  line-height: 1.55;
+}
+
+.note-entry-footer {
+  text-align: right;
+  font-size: 0.9rem;
+}
+.note-entry-footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.note-entry-footer a:hover { text-decoration: underline; }
