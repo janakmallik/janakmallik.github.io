@@ -1,0 +1,36 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Courses",
+    "type": "object",
+    "required": ["specializations", "shortCourses"],
+    "additionalProperties": false,
+    "properties": {
+        "$schema": { "type": "string" },
+        "specializations": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["title", "provider", "url"],
+          "additionalProperties": false,
+          "properties": {
+            "title": { "type": "string" },
+            "provider": { "type": "string" },
+            "url": { "type": "string", "format": "uri" }
+          }
+        }
+      },
+      "shortCourses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["title", "provider", "url"],
+          "additionalProperties": false,
+          "properties": {
+            "title": { "type": "string" },
+            "provider": { "type": "string" },
+            "url": { "type": "string", "format": "uri" }
+          }
+        }
+      }
+    }
+  }

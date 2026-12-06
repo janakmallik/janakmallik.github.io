@@ -1,0 +1,15 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "About",
+    "type": "object",
+    "required": ["paragraphs"],
+    "additionalProperties": false,
+    "properties": {
+        "$schema": { "type": "string" },
+        "paragraphs": {
+        "type": "array",
+        "description": "Each string renders as one paragraph.",
+        "items": { "type": "string" }
+      }
+    }
+  }

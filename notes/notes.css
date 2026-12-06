@@ -1,7 +1,7 @@
 /* ---------- READER ---------- */
 .nav-row {
   display: flex;
-  justify-content: flex-start;
+  justify-content: flex-end;
   align-items: center;
   gap: 0.5rem;
   margin-bottom: 1.5rem;
@@ -144,3 +144,72 @@
   text-align: center;
   padding: 2rem 0;
 }
+
+/* ---------- MINI HERO ---------- */
+.mini-hero {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  /* background-color: red; */
+}
+
+.mini-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  flex-shrink: 0;
+  display: block;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.mini-avatar:hover {
+  border-color: var(--accent);
+}
+
+.mini-name {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.mini-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+  font-size: 0.9rem;
+  margin-top: 0.2rem;
+  /* margin-bottom: 0.1rem; */
+  line-height: 1.2;
+}
+
+.mini-links a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.mini-links a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- BACK TO TOP ---------- */
+#back-to-top {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 10;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: none;
+  border-radius: 50%;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+#back-to-top:hover { background: var(--accent); color: #fff; }
+#back-to-top[hidden] { display: none; }

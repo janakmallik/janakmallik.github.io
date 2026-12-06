@@ -35,9 +35,24 @@
 <body>
 
   <button id="theme-toggle" aria-label="Toggle theme">⏾</button>
+  <button id="back-to-top" aria-label="Back to top" hidden>▲</button>
   <main class="container">
 
     <div id="notes-list-view">
+      <div class="mini-hero">
+        <a href="/">
+          <img src="../assets/photo.png" alt="Janak Mallik" class="mini-avatar"
+               onerror="this.style.display='none'">
+        </a>
+        <div>
+          <div class="mini-name">Janak Mallik</div>
+          <div class="mini-links">
+            <a href="https://github.com/janakmallik" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://x.com/janakmallik" target="_blank" rel="noopener">𝕏 <span class="muted">(twitter)</span></a>
+            <a href="https://scholar.google.com/citations?user=nIfldQ0AAAAJ&hl=en&authuser=3" target="_blank" rel="noopener">Scholar</a>
+          </div>
+        </div>
+      </div>
       <div class="nav-row">
         <button type="button" class="back-to-list" onclick="history.back()">← Back</button>
         <a href="/" class="home-link">Home</a>
@@ -49,6 +64,21 @@
     </div>
 
     <div id="notes-reader-view" hidden>
+      <div class="mini-hero">
+        <a href="/">
+          <img src="../assets/photo.png" alt="Janak Mallik" class="mini-avatar"
+               onerror="this.style.display='none'">
+        </a>
+        <div>
+          <div class="mini-name">Janak Mallik</div>
+          <div class="mini-links">
+            <a href="/notes/">Notes</a>
+            <a href="https://github.com/janakmallik" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://x.com/janakmallik" target="_blank" rel="noopener">𝕏 <span class="muted">(twitter)</span></a>
+            <a href="https://scholar.google.com/citations?user=nIfldQ0AAAAJ&hl=en&authuser=3" target="_blank" rel="noopener">Scholar</a>
+          </div>
+        </div>
+      </div>
       <div class="nav-row">
         <button type="button" class="back-to-list" onclick="history.back()">← Back</button>
         <a href="/" class="home-link">Home</a>

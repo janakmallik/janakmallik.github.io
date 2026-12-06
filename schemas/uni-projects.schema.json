@@ -1,0 +1,16 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "University Projects",
+    "type": "array",
+    "items": {
+      "type": "object",
+      "required": ["title", "stack", "summary", "url"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "type": "string" },
+        "stack": { "type": "string" },
+        "summary": { "type": "string" },
+        "url": { "type": "string", "format": "uri" }
+      }
+    }
+  }

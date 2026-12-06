@@ -1,4 +1,5 @@
 {
+  "$schema": "./schemas/notes.schema.json",
   "sources": [
     {
       "repo": "janakmallik/janakmallik.github.io",

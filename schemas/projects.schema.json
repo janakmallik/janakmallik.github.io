@@ -1,0 +1,38 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Projects",
+    "description": "AI/ML projects shown on the homepage grid.",
+    "type": "array",
+    "items": {
+      "type": "object",
+      "required": ["title", "stack", "details"],
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Project name shown at the top of the card."
+        },
+        "stack": {
+          "type": "string",
+          "description": "Tech stack line, e.g. 'Python · PyTorch · MLflow'."
+        },
+        "details": {
+          "type": "array",
+          "description": "Bullets shown on the card. First bullet is the lead (truncated when collapsed).",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "links": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "github": {
+              "type": "string",
+              "format": "uri",
+              "description": "GitHub repo URL, shown at the top-right of the card."
+            }
+          }
+        }
+      }
+    }
+  }

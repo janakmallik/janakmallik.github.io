@@ -1,0 +1,57 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Research",
+    "type": "object",
+    "required": ["papers", "theses"],
+    "additionalProperties": false,
+    "properties": {
+        "$schema": { "type": "string" },
+        "papers": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["title", "meta", "doi", "doiUrl"],
+          "additionalProperties": false,
+          "properties": {
+            "title": { "type": "string" },
+            "meta": { "type": "string" },
+            "doi": { "type": "string" },
+            "doiUrl": { "type": "string", "format": "uri" },
+            "doiSource": { "type": "string" },
+            "project": {
+              "type": "object",
+              "required": ["label", "url"],
+              "additionalProperties": false,
+              "properties": {
+                "label": { "type": "string" },
+                "source": { "type": "string" },
+                "url": { "type": "string", "format": "uri" }
+              }
+            }
+          }
+        }
+      },
+      "theses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["title"],
+          "additionalProperties": false,
+          "properties": {
+            "title": { "type": "string" },
+            "note": { "type": "string" },
+            "link": {
+              "type": "object",
+              "required": ["label", "url"],
+              "additionalProperties": false,
+              "properties": {
+                "label": { "type": "string" },
+                "source": { "type": "string" },
+                "url": { "type": "string", "format": "uri" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }

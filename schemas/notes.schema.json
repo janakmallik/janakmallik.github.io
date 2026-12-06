@@ -1,0 +1,40 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Notes config",
+    "type": "object",
+    "required": ["sources", "highlighted"],
+    "additionalProperties": false,
+    "properties": {
+        "$schema": { "type": "string" },
+        "sources": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["repo", "branch", "files"],
+          "additionalProperties": false,
+          "properties": {
+            "repo": {
+              "type": "string",
+              "description": "GitHub repo, e.g. 'janakmallik/UrbanGen-AI'."
+            },
+            "branch": { "type": "string" },
+            "files": {
+              "type": "array",
+              "description": "Paths to .md files within the repo.",
+              "items": { "type": "string" }
+            }
+          }
+        }
+      },
+      "highlighted": {
+        "type": "array",
+        "description": "Slugs (filenames without .md) shown on the homepage Notes section.",
+        "items": { "type": "string" }
+      },
+      "perPage": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Notes per page on /notes/. Defaults to 10."
+      }
+    }
+  }
