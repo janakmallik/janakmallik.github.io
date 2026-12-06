@@ -1,8 +1,8 @@
 /* ---------- NOTES — SHARED ---------- */
 (function (global) {
   const RAW_BASE = 'https://raw.githubusercontent.com';
-  const CACHE_KEY = 'notes-full-cache-v2';
-  const CACHE_TTL = 10 * 60 * 1000;
+  const CACHE_KEY = 'notes-full-cache';
+  const CACHE_TTL = 19 * 60 * 1000;
 
   function escapeHtml(s = '') {
     return String(s)
@@ -23,7 +23,7 @@
   }
 
   function parseFrontmatter(raw) {
-    const meta = { title: '', date: '', summary: '' };
+    const meta = { title: '', date: '', summary: '', author: '', state: '' };
     let body = raw;
     const match = raw.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n?([\s\S]*)$/);
     if (match) {
@@ -73,6 +73,8 @@
       title: meta.title || slug,
       date: meta.date || '',
       summary: meta.summary || '',
+      author: meta.author || '',
+      state: meta.state || 'edit',
       body
     };
   }
@@ -96,11 +98,16 @@
         tasks.push(fetchNote(source, path));
       });
     });
-    const notes = await Promise.all(tasks);
-    notes.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    const allNotes = await Promise.all(tasks);
+    const notes = allNotes.filter((n) => n.state !== 'edit');
 
     const highlighted = new Set(config.highlighted || []);
     notes.forEach((n) => { n.pinned = highlighted.has(n.slug); });
+
+    notes.sort((a, b) => {
+      if (a.pinned !== b.pinned) return b.pinned ? 1 : -1;
+      return (b.date || '').localeCompare(a.date || '');
+    });
 
     setCache(notes);
     return notes;
@@ -112,6 +119,12 @@
   function renderEntry(note, options = {}) {
     const { showFeatured = false, hrefBase = '' } = options;
     const hash = `${hrefBase}#${note.slug}`;
+    const parts = [];
+    if (note.author) parts.push('By ' + escapeHtml(note.author));
+    parts.push(escapeHtml(formatDate(note.date)));
+    if (showFeatured && note.pinned) {
+      parts.push('<span class="note-entry-featured">Featured</span>');
+    }
     return `
       <div class="note-entry">
         <div class="note-entry-header">
@@ -119,9 +132,7 @@
             <a href="${hash}">${escapeHtml(note.title)}</a>
           </h3>
         </div>
-        <p class="note-entry-meta">
-          ${escapeHtml(formatDate(note.date))}${showFeatured && note.pinned ? ' · <span class="note-entry-featured">Featured</span>' : ''}
-        </p>
+        <p class="note-entry-meta">${parts.join(' · ')}</p>
         ${note.summary ? `<p class="note-entry-summary">${escapeHtml(note.summary)}</p>` : ''}
         <div class="note-entry-footer">
           <a href="${hash}">read full ↗</a>
@@ -135,6 +146,10 @@
     formatDate,
     parseFrontmatter,
     loadAllNotes,
-    renderEntry
+    renderEntry,
+    getHighlighted: async function () {
+      const config = await loadConfig();
+      return config.highlighted || [];
+    }
   };
 })(window);

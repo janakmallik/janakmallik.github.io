@@ -5,7 +5,8 @@
       "branch": "main",
       "files": [
         "notes/_posts/test-alpha.md",
-        "notes/_posts/test-beta.md"
+        "notes/_posts/test-beta.md",
+        "notes/_posts/test-gamma.md"
       ]
     },
     {
@@ -17,9 +18,10 @@
     }
   ],
   "highlighted": [
+    "test-note-from-urbangen",
+    "test-gamma",
     "test-alpha",
-    "test-beta",
-    "test-note-from-urbangen"
+    "test-beta"
   ],
   "perPage": 10
 }

@@ -64,9 +64,12 @@ function renderReader(slug) {
   }
 
   const html = marked.parse(note.body);
+  const authorLine = note.author
+    ? `By ${NOTES.escapeHtml(note.author)} · `
+    : '';
   article.innerHTML = `
     <h1>${NOTES.escapeHtml(note.title)}</h1>
-    <p class="note-entry-meta">${NOTES.escapeHtml(NOTES.formatDate(note.date))}</p>
+    <p class="note-entry-meta">${authorLine}${NOTES.escapeHtml(NOTES.formatDate(note.date))}</p>
     <div>${html}</div>
   `;
 

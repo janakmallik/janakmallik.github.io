@@ -434,7 +434,12 @@ fetch('uni-projects.json')
         
           try {
             const notes = await NotesShared.loadAllNotes();
-            const pinned = notes.filter((n) => n.pinned).slice(0, 3);
+            const highlightedSlugs = (await NotesShared.getHighlighted()) || [];
+            const pinned = highlightedSlugs
+              .slice(0, 4)
+              .map((slug) => notes.find((n) => n.slug === slug))
+              .filter(Boolean)
+              .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
         
             if (pinned.length === 0) {
               container.innerHTML = '<p class="muted">No notes yet.</p>';

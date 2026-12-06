@@ -2,6 +2,8 @@
 title: "Test note alpha — checking the pipeline"
 date: 2025-12-06
 summary: "A short note to verify that markdown rendering, frontmatter, and the notes pipeline work end-to-end."
+author: Janak Mallik
+state: publish
 ---
 
 # Test note alpha

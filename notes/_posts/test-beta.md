@@ -2,6 +2,8 @@
 title: "Test note beta — second post for pagination"
 date: 2025-12-05
 summary: "A second test note, mainly to confirm the sort order and that multiple posts render correctly."
+author: Janak Mallik, beta surname
+state: publish
 ---
 
 # Test note beta
