@@ -19,16 +19,20 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="shared.css">
   <link rel="stylesheet" href="notes.css">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 </head>
 <body>
 
   <button id="theme-toggle" aria-label="Toggle theme">⏾</button>
-  <a href="../index.html" class="back-home">← Back to site</a>
-
   <main class="container">
 
     <div id="notes-list-view">
+      <div class="nav-row">
+        <button type="button" class="back-to-list" onclick="history.back()">← Back</button>
+        <a href="/" class="home-link">Home</a>
+      </div>
       <h1>Notes</h1>
       <p class="muted">Short notes on AI/ML engineering — evaluation bugs, reproducible pipelines, and things I learned the hard way.</p>
       <div id="notes-list"></div>
@@ -36,13 +40,17 @@
     </div>
 
     <div id="notes-reader-view" hidden>
-      <a href="./" class="back-to-list">← All notes</a>
+      <div class="nav-row">
+        <button type="button" class="back-to-list" onclick="history.back()">← Back</button>
+        <a href="/" class="home-link">Home</a>
+      </div>
       <article id="notes-article"></article>
     </div>
 
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+  <script src="shared.js"></script>
   <script src="notes.js"></script>
 </body>
 </html>

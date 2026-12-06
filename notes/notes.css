@@ -1,71 +1,14 @@
-/* ---------- NOTES LIST PAGE ---------- */
-#notes-list-view h1 {
-  font-size: 2rem;
-  margin-bottom: 0.5rem;
-}
-
-#notes-list {
-  margin-top: 2rem;
-}
-
-.note-entry {
-  padding: 0.9rem 0;
-  border-bottom: 1px solid var(--border);
-}
-/* .note-entry:last-child { border-bottom: none; } */
-
-.note-entry-title {
-  font-size: 1.05rem;
-  font-weight: 600;
-  margin: 0 0 0.2rem;
-  color: var(--text);
-}
-.note-entry-title a {
-  color: inherit;
-  text-decoration: none;
-}
-.note-entry-title a:hover { text-decoration: underline; }
-
-.note-entry-meta {
-  color: var(--muted);
-  font-size: 0.85rem;
-  margin: 0 0 0.5rem;
-}
-
-.note-entry-featured {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--accent);
-  border: 1px solid var(--accent);
-  border-radius: 4px;
-  padding: 0.05rem 0.4rem;
-  margin-left: 0.5rem;
-  vertical-align: middle;
-}
-
-.note-entry-summary {
-  font-size: 0.95rem;
-  margin: 0 0 0.5rem;
-  color: var(--text);
-  line-height: 1.55;
-}
-
-.note-entry-footer {
-  text-align: right;
-  font-size: 0.9rem;
-}
-.note-entry-footer a {
-  color: var(--accent);
-  text-decoration: none;
-}
-.note-entry-footer a:hover { text-decoration: underline; }
-
 /* ---------- READER ---------- */
-.back-home {
-  position: fixed;
-  top: 1rem;
-  left: 1rem;
+.nav-row {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.home-link {
+  display: inline-block;
   color: var(--accent);
   text-decoration: none;
   font-size: 0.9rem;
@@ -73,18 +16,27 @@
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: 6px;
-  z-index: 10;
+  cursor: pointer;
+  font-family: inherit;
 }
-.back-home:hover { border-color: var(--accent); }
+.home-link:hover {
+  border-color: var(--accent);
+  text-decoration: none;
+}
 
 .back-to-list {
   display: inline-block;
   color: var(--accent);
   text-decoration: none;
   font-size: 0.9rem;
-  margin-bottom: 1.5rem;
+  padding: 0.4rem 0.75rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
 }
-.back-to-list:hover { text-decoration: underline; }
+.back-to-list:hover { border-color: var(--accent); }
 
 #notes-article {
   font-size: 1rem;

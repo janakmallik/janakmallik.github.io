@@ -1,112 +1,8 @@
-/* ---------- CONFIG ---------- */
-const RAW_BASE = 'https://raw.githubusercontent.com';
-const CACHE_KEY = 'notes-full-cache-v1';
-const CACHE_TTL = 10 * 60 * 1000; // 10 minutes
-
+/* ---------- NOTES PAGE ---------- */
+const NOTES = window.NotesShared;
 let allNotes = [];
 let config = null;
 
-/* ---------- HELPERS ---------- */
-function escapeHtml(s = '') {
-  return String(s)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
-
-function slugFromPath(path) {
-  return path.split('/').pop().replace(/\.md$/, '');
-}
-
-function formatDate(iso) {
-  if (!iso) return '';
-  const d = new Date(iso);
-  if (isNaN(d)) return iso;
-  return d.toLocaleDateString('en-GB', {
-    year: 'numeric', month: 'short', day: 'numeric'
-  });
-}
-
-function parseFrontmatter(raw) {
-  const meta = { title: '', date: '', summary: '' };
-  let body = raw;
-
-  const match = raw.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n?([\s\S]*)$/);
-  if (match) {
-    const yaml = match[1];
-    body = match[2];
-    yaml.split(/\r?\n/).forEach((line) => {
-      const m = line.match(/^(\w+):\s*"?([^"]*)"?\s*$/);
-      if (m) meta[m[1]] = m[2];
-    });
-  }
-  return { meta, body };
-}
-
-/* ---------- FETCH + CACHE ---------- */
-function getCache() {
-  try {
-    const c = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
-    if (c && Date.now() - c.time < CACHE_TTL) return c.notes;
-  } catch (e) {}
-  return null;
-}
-
-function setCache(notes) {
-  try {
-    localStorage.setItem(CACHE_KEY, JSON.stringify({ time: Date.now(), notes }));
-  } catch (e) {}
-}
-
-async function fetchNote(source, path) {
-  const url = `${RAW_BASE}/${source.repo}/${source.branch}/${path}`;
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`Failed to fetch ${path}: ${res.status}`);
-  const raw = await res.text();
-  const { meta, body } = parseFrontmatter(raw);
-  return {
-    slug: slugFromPath(path),
-    path,
-    repo: source.repo,
-    title: meta.title || slugFromPath(path),
-    date: meta.date || '',
-    summary: meta.summary || '',
-    body
-  };
-}
-
-async function loadAllNotes() {
-  const cached = getCache();
-  if (cached) {
-    allNotes = cached;
-    return;
-  }
-
-  const res = await fetch('../notes.json');
-  config = await res.json();
-
-  const tasks = [];
-  config.sources.forEach((source) => {
-    source.files.forEach((path) => {
-      tasks.push(fetchNote(source, path));
-    });
-  });
-
-  allNotes = await Promise.all(tasks);
-
-  // sort by date desc
-  allNotes.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-
-  // mark highlighted
-  const highlighted = new Set(config.highlighted || []);
-  allNotes.forEach((n) => { n.pinned = highlighted.has(n.slug); });
-
-  setCache(allNotes);
-}
-
-/* ---------- LIST VIEW ---------- */
 function renderList() {
   const listEl = document.getElementById('notes-list');
   if (!listEl) return;
@@ -124,19 +20,7 @@ function renderList() {
   const slice = allNotes.slice(start, start + perPage);
 
   listEl.innerHTML = slice
-    .map((n) => `
-      <div class="note-entry">
-        <h2 class="note-entry-title">
-          <a href="#${escapeHtml(n.slug)}">${escapeHtml(n.title)}</a>
-          ${n.pinned ? '<span class="note-entry-featured">Featured</span>' : ''}
-        </h2>
-        <p class="note-entry-meta">${escapeHtml(formatDate(n.date))}</p>
-        ${n.summary ? `<p class="note-entry-summary">${escapeHtml(n.summary)}</p>` : ''}
-        <div class="note-entry-footer">
-          <a href="#${escapeHtml(n.slug)}">read full ↗</a>
-        </div>
-      </div>
-    `)
+    .map((n) => NOTES.renderEntry(n, { showFeatured: true, hrefBase: '' }))
     .join('');
 
   const pagEl = document.getElementById('notes-pagination');
@@ -154,7 +38,6 @@ function renderList() {
   }
 }
 
-/* ---------- READER VIEW ---------- */
 function renderReader(slug) {
   const listView = document.getElementById('notes-list-view');
   const readerView = document.getElementById('notes-reader-view');
@@ -172,8 +55,8 @@ function renderReader(slug) {
 
   if (typeof note.body !== 'string' || note.body.length === 0) {
     article.innerHTML = `
-      <h1>${escapeHtml(note.title)}</h1>
-      <p class="note-entry-meta">${escapeHtml(formatDate(note.date))}</p>
+      <h1>${NOTES.escapeHtml(note.title)}</h1>
+      <p class="note-entry-meta">${NOTES.escapeHtml(NOTES.formatDate(note.date))}</p>
       <p class="muted">This note's content could not be loaded. Try refreshing the page.</p>
     `;
     console.warn('Missing body for note:', note.slug);
@@ -182,8 +65,8 @@ function renderReader(slug) {
 
   const html = marked.parse(note.body);
   article.innerHTML = `
-    <h1>${escapeHtml(note.title)}</h1>
-    <p class="note-entry-meta">${escapeHtml(formatDate(note.date))}</p>
+    <h1>${NOTES.escapeHtml(note.title)}</h1>
+    <p class="note-entry-meta">${NOTES.escapeHtml(NOTES.formatDate(note.date))}</p>
     <div>${html}</div>
   `;
 
@@ -191,7 +74,6 @@ function renderReader(slug) {
   document.title = `${note.title} — Janak Mallik`;
 }
 
-/* ---------- ROUTER ---------- */
 function route() {
   const hash = location.hash.replace(/^#/, '');
   if (hash) {
@@ -206,13 +88,38 @@ function route() {
 
 window.addEventListener('hashchange', route);
 
+/* ---------- THEME TOGGLE ---------- */
+(function () {
+  const btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  const root = document.documentElement;
+  function syncIcon() {
+    btn.textContent = root.dataset.theme === 'dark' ? '☀' : '⏾';
+  }
+  syncIcon();
+  btn.addEventListener('click', function () {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('theme', root.dataset.theme);
+    syncIcon();
+  });
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted) {
+      const t = localStorage.getItem('theme');
+      if (t) root.dataset.theme = t;
+      syncIcon();
+    }
+  });
+})();
+
 /* ---------- BOOT ---------- */
 (async function init() {
   const listEl = document.getElementById('notes-list');
   if (listEl) listEl.innerHTML = '<p class="notes-loading">Loading notes…</p>';
 
   try {
-    await loadAllNotes();
+    const res = await fetch('../notes.json');
+    config = await res.json();
+    allNotes = await NOTES.loadAllNotes();
     route();
   } catch (err) {
     console.error('Could not load notes:', err);
@@ -220,22 +127,4 @@ window.addEventListener('hashchange', route);
       listEl.innerHTML = '<p class="notes-empty">Could not load notes. Try refreshing.</p>';
     }
   }
-})();
-
-/* ---------- THEME TOGGLE (notes page only) ---------- */
-(function () {
-  const btn = document.getElementById('theme-toggle');
-  if (!btn) return;
-  const root = document.documentElement;
-
-  function syncIcon() {
-    btn.textContent = root.dataset.theme === 'dark' ? '☀' : '⏾';
-  }
-  syncIcon();
-
-  btn.addEventListener('click', function () {
-    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    localStorage.setItem('theme', root.dataset.theme);
-    syncIcon();
-  });
 })();

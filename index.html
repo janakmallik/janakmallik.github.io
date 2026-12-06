@@ -17,6 +17,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="notes/shared.css">
 
   <!-- Theme set BEFORE body renders → no flash -->
   <script>
@@ -24,6 +25,14 @@
       var saved = localStorage.getItem('theme');
       var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
       document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+
+      // Re-sync theme on bfcache restore (browser back button)
+      window.addEventListener('pageshow', function (e) {
+        if (e.persisted) {
+          var t = localStorage.getItem('theme');
+          if (t) document.documentElement.dataset.theme = t;
+        }
+      });
     })();
   </script>
 </head>
@@ -121,9 +130,9 @@
     <section class="section" id="notes">
       <h2>Notes</h2>
       <div id="notes-home-list"></div>
-      <div class="more-wrap">
-        <a href="notes/" id="notes-see-all" class="btn-more" hidden>See all notes →</a>
-      </div>
+      <p style="margin-top: 0.75rem;">
+        <a href="notes/" id="notes-see-all" class="note-see-all" hidden>Read all notes ↗</a>
+      </p>
     </section>
 
     <!-- SKILLS -->
@@ -155,6 +164,7 @@
   
   </main>
 
+  <script src="notes/shared.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

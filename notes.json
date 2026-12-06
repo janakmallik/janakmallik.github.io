@@ -1,6 +1,14 @@
 {
   "sources": [
     {
+      "repo": "janakmallik/janakmallik.github.io",
+      "branch": "main",
+      "files": [
+        "notes/_posts/test-alpha.md",
+        "notes/_posts/test-beta.md"
+      ]
+    },
+    {
       "repo": "janakmallik/UrbanGen-AI",
       "branch": "main",
       "files": [
@@ -9,6 +17,8 @@
     }
   ],
   "highlighted": [
+    "test-alpha",
+    "test-beta",
     "test-note-from-urbangen"
   ],
   "perPage": 10
