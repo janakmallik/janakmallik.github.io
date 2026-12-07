@@ -12,7 +12,7 @@ On localhost, notes from this repo (`notes/_posts/`) fetch directly from Live Se
 
 ## Add or edit a project
 
-Open `projects.json`. Each entry looks like:
+Open `data/projects.json`. Each entry looks like:
 
 ```json
 {
@@ -30,7 +30,7 @@ The grid shows up to 6 entries (4 on mobile). If you have more, the rest are beh
 
 ## Add or edit a skill
 
-Open `skills.json` — a flat array of strings:
+Open `data/skills.json` — a flat array of strings:
 
 ```json
 [
@@ -44,7 +44,7 @@ Add, remove, or reorder entries. The Skills section renders in that exact order.
 
 ## Edit about text
 
-Open `about.json`. Each string in `paragraphs` renders as one paragraph.
+Open `data/about.json`. Each string in `paragraphs` renders as one paragraph.
 
 ```json
 {
@@ -79,7 +79,7 @@ Content in Markdown.
 - `author` — optional, comma-separated for multiple: `Janak Mallik, Robert Barg`
 - `state` — `publish` to show, `edit` (or omit the field) to hide
 
-**2. Register it** in `notes.json`:
+**2. Register it** in `data/notes.json`:
 
 ```json
 {
@@ -109,7 +109,7 @@ Content in Markdown.
 - **`highlighted`** — slugs (filenames without `.md`) shown on homepage. First 4 render, in the order listed (then date-sorted among those 4).
 - **`perPage`** — notes per page on `/notes/` (default 10)
 
-**3. Commit both** — the note to its repo, `notes.json` to this repo. Live in ~1 min.
+**3. Commit both** — the note to its repo, `data/notes.json` to this repo. Live in ~1 min.
 
 On localhost, notes in `notes/_posts/` work without pushing — they fetch from Live Server. Notes in external repos still require push to be visible.
 
@@ -156,15 +156,16 @@ Edit `--bg`, `--text`, `--accent`, etc. in `styles.css` (`:root` and `[data-them
 - `styles.css` — layout, theme colors, responsive rules
 - `script.js` — theme toggle, renders all JSON-driven sections
 - `validate.js` — JSON validator (run via pre-commit hook)
-- `favicon.svg` — JM favicon
+- `assets/favicon.svg` — JM favicon
 - `assets/photo.png` — hero photo
-- `projects.json` — AI/ML projects
-- `uni-projects.json` — University Projects
-- `courses.json` — Online Courses (specializations + short courses)
-- `research.json` — Research papers + theses
-- `skills.json` — Skills chips
-- `about.json` — About section paragraphs
-- `notes.json` — Notes sources, highlighted slugs, perPage
+- `data/` — all content and config JSON
+  - `data/projects.json` — AI/ML projects
+  - `data/uni-projects.json` — University Projects
+  - `data/courses.json` — Online Courses
+  - `data/research.json` — Research + theses
+  - `data/skills.json` — Skills chips
+  - `data/about.json` — About paragraphs
+  - `data/notes.json` — Notes sources + config
 - `schemas/` — JSON schema files for VS Code autocomplete
 - `.vscode/settings.json` — schema associations
 - `notes/index.html` — notes list + reader (hash routing)

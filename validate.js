@@ -6,28 +6,28 @@ const fs = require('fs');
 const path = require('path');
 
 const FILES = {
-  'notes.json': {
+  'data/notes.json': {
     type: 'object',
     required: ['sources', 'highlighted'],
     optional: ['perPage'],
     unique: null,
     urlFields: [],
   },
-  'about.json': {
+  'data/about.json': {
     type: 'object',
     required: ['paragraphs'],
     optional: [],
     unique: null,
     urlFields: [],
   },
-  'skills.json': {
+  'data/skills.json': {
     type: 'array',
     required: [],
     optional: [],
     unique: null,
     urlFields: [],
   },
-  'projects.json': {
+  'data/projects.json': {
     type: 'array',
     required: ['title', 'stack', 'details'],
     optional: ['links'],
@@ -35,21 +35,21 @@ const FILES = {
     urlFields: ['links.github'],
     arrayFields: ['details'],
   },
-  'uni-projects.json': {
+  'data/uni-projects.json': {
     type: 'array',
     required: ['title', 'stack', 'summary', 'url'],
     optional: [],
     unique: 'title',
     urlFields: ['url'],
   },
-  'research.json': {
+  'data/research.json': {
     type: 'object',
     required: ['papers', 'theses'],
     optional: [],
     unique: null,
     urlFields: ['papers[].url', 'theses[].url'],
   },
-  'courses.json': {
+  'data/courses.json': {
     type: 'object',
     required: ['specializations', 'shortCourses'],
     optional: [],

@@ -120,7 +120,7 @@ window.addEventListener('hashchange', route);
   if (listEl) listEl.innerHTML = '<p class="notes-loading">Loading notes…</p>';
 
   try {
-    const res = await fetch('../notes.json');
+    const res = await fetch('../data/notes.json');
     config = await res.json();
     allNotes = await NOTES.loadAllNotes();
     route();

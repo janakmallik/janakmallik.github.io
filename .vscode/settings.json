@@ -1,31 +1,31 @@
 {
     "json.schemas": [
       {
-        "fileMatch": ["/projects.json"],
+        "fileMatch": ["/data/projects.json"],
         "url": "./schemas/projects.schema.json"
       },
       {
-        "fileMatch": ["/uni-projects.json"],
+        "fileMatch": ["/data/uni-projects.json"],
         "url": "./schemas/uni-projects.schema.json"
       },
       {
-        "fileMatch": ["/skills.json"],
+        "fileMatch": ["/data/skills.json"],
         "url": "./schemas/skills.schema.json"
       },
       {
-        "fileMatch": ["/courses.json"],
+        "fileMatch": ["/data/courses.json"],
         "url": "./schemas/courses.schema.json"
       },
       {
-        "fileMatch": ["/research.json"],
+        "fileMatch": ["/data/research.json"],
         "url": "./schemas/research.schema.json"
       },
       {
-        "fileMatch": ["/about.json"],
+        "fileMatch": ["/data/about.json"],
         "url": "./schemas/about.schema.json"
       },
       {
-        "fileMatch": ["/notes.json"],
+        "fileMatch": ["/data/notes.json"],
         "url": "./schemas/notes.schema.json"
       }
     ]

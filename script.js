@@ -34,7 +34,7 @@ function coursesVisibleCount() {
   return window.matchMedia('(max-width: 640px)').matches ? 5 : 8;
 }
 
-fetch('projects.json')
+fetch('data/projects.json')
   .then((r) => r.json())
   .then((data) => {
     projects = data;
@@ -255,7 +255,7 @@ function renderAllCourses() {
   }
 }
 
-fetch('courses.json')
+fetch('data/courses.json')
   .then((r) => r.json())
   .then((data) => {
     allSpecs = data.specializations || [];
@@ -281,7 +281,7 @@ fetch('courses.json')
   .catch((err) => console.error('Could not load courses.json:', err));
   
   /* ---------- UNIVERSITY PROJECTS ---------- */
-fetch('uni-projects.json')
+fetch('data/uni-projects.json')
   .then((r) => r.json())
   .then((data) => {
     const el = document.getElementById('uni-projects-list');
@@ -304,7 +304,7 @@ fetch('uni-projects.json')
   .catch((err) => console.error('Could not load uni-projects.json:', err));
   
   /* ---------- RESEARCH + THESES ---------- */
-  fetch('research.json')
+  fetch('data/research.json')
     .then((r) => r.json())
     .then((data) => {
       // Papers
@@ -403,7 +403,7 @@ fetch('uni-projects.json')
     }
     
     /* ---------- SKILLS ---------- */
-    fetch('skills.json')
+    fetch('data/skills.json')
       .then((r) => r.json())
       .then((data) => {
         const el = document.getElementById('skills-chips');
@@ -415,7 +415,7 @@ fetch('uni-projects.json')
       .catch((err) => console.error('Could not load skills.json:', err));
       
       /* ---------- ABOUT ---------- */
-      fetch('about.json')
+      fetch('data/about.json')
         .then((r) => r.json())
         .then((data) => {
           const el = document.getElementById('about-content');

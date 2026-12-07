@@ -82,7 +82,7 @@
   let configPromise = null;
   function loadConfig() {
     if (!configPromise) {
-      configPromise = fetch('/notes.json').then((r) => r.json());
+      configPromise = fetch('/data/notes.json').then((r) => r.json());
     }
     return configPromise;
   }
