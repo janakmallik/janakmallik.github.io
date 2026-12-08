@@ -240,6 +240,7 @@ footer {
     text-align: center;
     width: 100%;
     padding-bottom: 0;
+    min-height: 0px;
   }
   .hero-links a {
     white-space: nowrap;
