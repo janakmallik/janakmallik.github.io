@@ -84,9 +84,10 @@ a:hover { text-decoration: underline; }
 
 /* ---------- HERO ---------- */
 .hero {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
   gap: 1.5rem;
-  align-items: center;
+  align-items: start;
   padding-bottom: 1rem;
 }
 .avatar {
@@ -107,6 +108,42 @@ a:hover { text-decoration: underline; }
 .tagline { color: var(--muted); margin: 0 0 0.1rem; font-size: 0.95rem; }
 .email { color: var(--text); margin: 0 0 0.1rem; font-size: 0.95rem; }
 
+/* Right-aligned links column in hero */
+.hero-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 0.95rem;
+  text-align: right;
+  gap: 0rem;
+}
+.hero-links-top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0rem;
+  height: 170px;
+  justify-content: flex-end;
+  padding-bottom: 0.4rem;
+}
+.hero-links a {
+  white-space: nowrap;
+}
+.hero-links-divider {
+  width: 120%;
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 0 0 0.4rem;
+}
+.hero-links-bottom {
+  display: flex;
+  gap: 1.2rem;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
+/* Legacy .links — still used in notes mini-hero, keep */
 .links {
   display: flex;
   flex-wrap: wrap;
@@ -180,7 +217,41 @@ footer {
 /* ---------- RESPONSIVE ---------- */
 @media (max-width: 640px) {
   .container { padding-top: 5rem; }
-  .hero { flex-direction: column; text-align: center; }
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 1rem;
+    justify-items: center;
+  }
+  .hero-links {
+    align-items: center;
+    text-align: center;
+    width: 100%;
+  }
+  .hero-links-top {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.4rem 1rem;
+    height: auto;
+    text-align: center;
+    width: 100%;
+    padding-bottom: 0;
+  }
+  .hero-links a {
+    white-space: nowrap;
+  }
+  .hero-links-divider {
+    width: 100%;
+    margin: 0.4rem 0;
+  }
+  .hero-links-bottom {
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 0;
+  }
   .links { justify-content: center; }
   .grid { grid-template-columns: 1fr; }
 }

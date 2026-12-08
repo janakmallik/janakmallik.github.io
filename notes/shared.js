@@ -135,7 +135,7 @@
         <p class="note-entry-meta">${parts.join(' · ')}</p>
         ${note.summary ? `<p class="note-entry-summary">${escapeHtml(note.summary)}</p>` : ''}
         <div class="note-entry-footer">
-          <a href="${hash}">read full ↗</a>
+          <a href="${hash}">read full -›</a>
         </div>
       </div>
     `;
