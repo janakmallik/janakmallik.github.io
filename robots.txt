@@ -1,0 +1,70 @@
+# robots.txt for janakmallik.github.io
+# Last updated: 2026-12-08
+#
+# WHAT THIS FILE DOES:
+# It tells search engine crawlers (like Googlebot) which parts of the site
+# they are allowed to crawl. It does NOT hide pages from search results.
+# To hide a page from Google, use a <meta name="robots" content="noindex"> tag.
+#
+# DEFAULT BEHAVIOR (if this file didn't exist):
+# Everything is allowed. Google assumes "allow all" by default.
+#
+# THIS FILE: Explicitly allows everything.
+# The two lines below are technically redundant (default is already "allow"),
+# but they serve as documentation and a safe foundation if you add rules later.
+
+User-agent: *
+Allow: /
+
+# ============================================================
+# FUTURE YOU: If you ever need to BLOCK something, add rules below.
+# ============================================================
+#
+# EXAMPLE: Block a drafts folder from being crawled
+# User-agent: *
+# Disallow: /drafts/
+#
+# EXAMPLE: Block a specific file
+# User-agent: *
+# Disallow: /private-notes.pdf
+#
+# IMPORTANT LIMITATIONS (re-read this before blocking anything):
+# 1. robots.txt does NOT remove a page from Google. It only stops crawling.
+#    If other sites link to a blocked page, Google may still index the URL
+#    (showing it without a description).
+# 2. Only compliant bots (Google, Bing) respect this file. Malicious bots ignore it.
+# 3. Rules are case-sensitive.
+# 4. Paths start with `/` and refer to the domain root.
+#
+# TO HIDE A PAGE COMPLETELY FROM GOOGLE:
+# Use a noindex meta tag on that page instead of robots.txt.
+# Example: <meta name="robots" content="noindex">
+
+# ============================================================
+# QUICK REFERENCE (questions to ask when updating)
+# ============================================================
+#
+# Q: Is this rule case-sensitive?
+# A: Yes. /Drafts/ and /drafts/ are different.
+#
+# Q: Does Disallow remove a page from Google?
+# A: No. It only stops crawling. Google may still index the URL.
+#    Use <meta name="robots" content="noindex"> to hide from search.
+#
+# Q: Do I need User-agent before Disallow?
+# A: Yes. Directives before the first User-agent are ignored.
+#
+# Q: How fast does Google see changes?
+# A: ~24 hours. Use Search Console's robots.txt report to force refresh.
+#
+# Q: Can I use wildcards?
+# A: Yes, * is supported (e.g., Disallow: /*.pdf). $ only at end of path.
+#
+# Q: Is this a security tool?
+# A: No. Malicious bots ignore it. Never rely on it to hide private files.
+#
+# Q: How to block a whole folder?
+# A: Disallow: /folder/ (trailing slash required).
+#
+# Q: How to block one file?
+# A: Disallow: /path/to/file.html (full path from root, starting with /).
