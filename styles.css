@@ -122,8 +122,9 @@ a:hover { text-decoration: underline; }
   flex-direction: column;
   align-items: flex-end;
   gap: 0rem;
-  height: 170px;
-  justify-content: flex-end;
+  /* height: 170px; */
+  min-height: 170px;
+  justify-content: center;
   padding-bottom: 0.4rem;
 }
 .hero-links a {

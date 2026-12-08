@@ -213,3 +213,12 @@
 }
 #back-to-top:hover { background: var(--accent); color: #fff; }
 #back-to-top[hidden] { display: none; }
+
+@media (max-width: 640px) {
+  .nav-row {
+    margin-top: 1.75rem;
+  }
+  .mini-links {
+    gap: 0.4rem 1rem;
+  }
+}
