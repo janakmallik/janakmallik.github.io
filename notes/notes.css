@@ -150,13 +150,13 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  margin-bottom: 1rem;
+  margin-bottom: 2rem;
   /* background-color: red; */
 }
 
 .mini-avatar {
-  width: 52px;
-  height: 52px;
+  width: 56px;
+  height: 56px;
   border-radius: 8px;
   object-fit: cover;
   border: 1px solid var(--border);
@@ -174,6 +174,7 @@
   font-size: 1.5rem;
   font-weight: 600;
   line-height: 1.2;
+  margin-bottom: 0.2rem;
   color: var(--text);
 }
 
@@ -182,8 +183,6 @@
   flex-wrap: wrap;
   gap: 0.4rem 1rem;
   font-size: 0.9rem;
-  margin-top: 0.2rem;
-  /* margin-bottom: 0.1rem; */
   line-height: 1.2;
 }
 
@@ -221,4 +220,12 @@
   .mini-links {
     gap: 0.4rem 1rem;
   }
+}
+
+.mini-name a {
+  color: inherit;
+  text-decoration: none;
+}
+.mini-name a:hover {
+  text-decoration: none;
 }
