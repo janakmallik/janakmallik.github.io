@@ -6,7 +6,7 @@ author: Janak Mallik
 state: publish
 ---
 
-# Test note alpha
+## Test note alpha
 
 This is a test note to verify the notes system works. It lives in the site repo, not an external one.
 

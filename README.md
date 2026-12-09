@@ -168,11 +168,11 @@ Edit `--bg`, `--text`, `--accent`, etc. in `styles.css` (`:root` and `[data-them
   - `data/notes.json` — Notes sources + config
 - `schemas/` — JSON schema files for VS Code autocomplete
 - `.vscode/settings.json` — schema associations
-- `notes/index.html` — notes list + reader (hash routing)
-- `notes/notes.css` — notes-specific styles
-- `notes/notes.js` — list/reader logic, pagination
-- `notes/shared.js` — fetch, parse, cache, render card (shared with homepage)
-- `notes/shared.css` — card styles (shared with homepage)
+- `notes/index.html` — notes list + reader entry point
+- `notes/src/notes.css` — notes-specific styles
+- `notes/src/notes.js` — list/reader logic, pagination
+- `notes/src/shared.js` — fetch, parse, cache, render card (shared with homepage)
+- `notes/src/shared.css` — card styles (shared with homepage)
 - `notes/_posts/` — markdown notes for this repo
 
 ## Deploy

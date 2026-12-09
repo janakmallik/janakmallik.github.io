@@ -71,3 +71,7 @@
   margin-top: 0.75rem;
 }
 .note-see-all:hover { text-decoration: underline; }
+
+.read-full-link {
+  white-space: nowrap;
+}
