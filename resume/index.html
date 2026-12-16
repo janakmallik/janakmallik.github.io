@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume — Janak Mallik</title>
+  <meta name="description" content="Janak Mallik's resume — AI/ML Engineer.">
+
+  <script>
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../notes/src/shared.css">
+  <link rel="stylesheet" href="../notes/src/notes.css">
+  <link rel="stylesheet" href="resume.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+</head>
+<body>
+
+  <button id="theme-toggle" aria-label="Toggle theme">⏾</button>
+  <button id="back-to-top" aria-label="Back to top" hidden>▲</button>
+
+  <main class="container">
+
+    <div class="mini-hero">
+      <a href="/">
+        <img src="../assets/photo.png" alt="Janak Mallik" class="mini-avatar"
+             onerror="this.style.display='none'">
+      </a>
+      <div>
+        <div class="mini-name"><a href="/">Janak Mallik</a></div>
+        <div class="mini-links">
+          <a href="https://github.com/janakmallik" target="_blank" rel="noopener">GitHub <span class="muted">/janakmallik</span> ↗</a>
+          <a href="https://x.com/janakmallik" target="_blank" rel="noopener">𝕏 <span class="muted">@janakmallik</span> ↗</a>
+          <a href="/notes/">Notes/</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="resume-header">
+      <h1>Resume</h1>
+      <a href="Janak_Mallik_Resume.pdf" class="resume-download" download>Download ↓</a>
+    </div>
+
+    <div class="resume-embed">
+      <embed src="Janak_Mallik_Resume.pdf" type="application/pdf" />
+    </div>
+
+  </main>
+
+  <script src="../notes/src/shared.js"></script>
+  <script src="../notes/src/notes.js"></script>
+</body>
+</html>
