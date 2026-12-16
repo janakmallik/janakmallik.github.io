@@ -12,6 +12,13 @@
   margin: 0;
 }
 
+.resume-actions {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  padding-right: 1rem;
+}
+
 .resume-download {
   color: var(--accent);
   text-decoration: none;
@@ -41,6 +48,6 @@
 
 @media (max-width: 640px) {
   .resume-embed {
-    height: 1200px;
+    height: 700px;
   }
 }
